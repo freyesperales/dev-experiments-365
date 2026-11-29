@@ -1,0 +1,72 @@
+### wp-core ###
+
+version: 7.1.4
+site_language: es_CL
+user_language: es_CL
+timezone: America/Santiago
+permalink: /%postname%/
+https_status: true
+multisite: false
+
+### wp-dropins (2) ###
+
+advanced-cache.php: true
+object-cache.php: true
+
+### wp-active-theme ###
+
+name: Astra (astra)
+version: 4.11.5
+author: Brainstorm Force
+author_website: https://wpastra.com/about/?utm_source=theme_preview&utm_medium=author_link&utm_campaign=astra_theme
+parent_theme: none
+theme_features: core-block-patterns, post-thumbnails, menus, title-tag, custom-logo
+theme_path: /home/example/public_html/wp-content/themes/astra
+auto_update: Disabled
+
+### wp-mu-plugins (1) ###
+
+Hosting Helper: author: (undefined), version: (undefined)
+
+### wp-plugins-active (4) ###
+
+Akismet Anti-spam: Spam Protection: version: 5.7.2, author: Automattic - Anti-spam Team, Auto-updates enabled
+Contact Form 7: version: 6.1.4, author: Takayuki Miyoshi, Auto-updates enabled
+WP Rocket: version: 3.23.1, author: WP Media, Auto-updates disabled
+WooCommerce: version: 10.3.5, author: Automattic, Auto-updates disabled
+
+### wp-plugins-inactive (1) ###
+
+Hello Dolly: version: 1.7.2, author: Matt Mullenweg, Auto-updates disabled
+
+### wp-media ###
+
+image_editor: WP_Image_Editor_Imagick
+imagick_module_version: 1809
+imagemagick_version: ImageMagick 6.9.11-60 Q16 x86_64 2021-01-25 https://imagemagick.org
+imagick_version: 3.7.0
+file_uploads: File uploads is turned off
+gd_version: 2.3.3
+
+### wp-server ###
+
+server_architecture: Linux 5.15.0-126-generic x86_64
+httpd_software: Apache/2.4.58 (Ubuntu)
+php_version: 8.2.20 64bit
+php_sapi: fpm-fcgi
+max_input_variables: 1000
+time_limit: 30
+memory_limit: 256M
+curl_version: 8.5.0 OpenSSL/3.0.13
+suhosin: false
+imagick_availability: true
+pretty_permalinks: true
+htaccess_extra_rules: false
+
+### wp-database ###
+
+extension: mysqli
+server_version: 10.6.18-MariaDB-0ubuntu0.22.04.1
+client_version: mysqlnd 8.2.20
+max_allowed_packet: 16777216
+max_connections: 151

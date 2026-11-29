@@ -238,5 +238,10 @@
     "n": 112,
     "slug": "astro-docs-spinal-link",
     "hook": "Saturday open-source fix: the Astro docs guide for Spinal CMS pointed to a theme that no longer exists; the dead link is now removed in a pull request to withastro/docs."
+  },
+  {
+    "n": 113,
+    "slug": "vigia-1.1",
+    "hook": "Your WordPress site is more than its plugins: paste Site Health and Vigía 1.1 tells you whether your PHP, web server and database still get security fixes (PHP 8.2 stops on 31 December 2026) and what to ask your hosting provider. Only release branches leave your computer."
   }
 ]

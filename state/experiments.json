@@ -1,5 +1,5 @@
 {
-  "last_number": 112,
+  "last_number": 113,
   "entries": [
     {
       "n": 1,
@@ -1026,6 +1026,20 @@
       "research_links": 24,
       "minutes": 21,
       "depth_gate": "PASS: 24 sources requested in this run, 15+ primary (repo files, contributing guides, AI policies, merged PRs, GitHub API, Wayback CDX); 3 scouts in parallel plus re-verification by the main agent; reproduction 404 before / remaining links 200 after; PR open, 1 file, 3 lines removed; elapsed 21 min."
+    },
+    {
+      "n": 113,
+      "date": "2026-11-29",
+      "title": "Vigía 1.1 — maintenance: reads the server part of WordPress Site Health (PHP, Apache/nginx, MariaDB/MySQL, curl, ImageMagick) and checks it against WPVulnerability's server data: end of security support (PHP 8.2 ends 2026-12-31), CISA KEV matches (PHP CVE-2026-109618/109619, fixed in 8.2.35) and known vulnerabilities by version, capped below critical and worded as a question for the hosting provider because distributions backport fixes; only the release branch (8.2, never 8.2.20) leaves the computer; fixes a 1.0 bug that skipped the whole must-use plugins section; lists must-use plugins and drop-ins; wordpress.org now wins over WPVulnerability's 'closed' flag (tens of thousands corrected on 2026-11-23); curated 'exploited, not yet in KEV' entry for WP Rocket CVE-2026-125812 (Patchstack, 2026-11-25); KEV snapshot 2026.11.27; 22 tests; English/Spanish; browser demo + zero-dep Node CLI",
+      "kind": "maintenance",
+      "theme": "CMS: WordPress server software (PHP, web server, database support and vulnerabilities), Sunday maintenance of experiment 101",
+      "repo_url": "https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-113",
+      "demo_url": "https://freyesperales.github.io/dev-experiments-365/experiments/experiment-113/",
+      "mode": "monorepo",
+      "status": "completed",
+      "research_links": 20,
+      "minutes": 13,
+      "depth_gate": "PASS: 20 sources in RESEARCH.md accessed 2026-11-29, 7 re-opened by the main agent (CISA KEV JSON, wordpress.org version-check, WPVulnerability server endpoints and 2026-11-23 changelog, Patchstack WP Rocket advisory, php.net supported versions, WordPress class-wp-debug-data.php); 3 scouts in parallel; 22/22 tests, mutation checks on the two bug fixes fail as expected; live run equals recorded offline run; elapsed 13 min."
     }
   ]
 }
