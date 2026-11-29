@@ -93,6 +93,7 @@ test('full check with data recorded on 2026-11-29', async () => {
   for (const k of ['curl', 'imagemagick']) {
     assert.ok(!codes(srvOf(r, k)).some((c) => /eol/.test(c)), k + ': no end-of-life claim');
     assert.ok(srvOf(r, k).findings.every((f) => f.severity === 'low'), k + ' stays low');
+    assert.equal(srvOf(r, k).supportEnds, null, k + ': no support date shown');
   }
   for (const s of r.results.filter((x) => x.type === 'server')) assert.ok(s.findings.every((f) => f.severity !== 'critical'), s.kind + ' capped below critical');
 

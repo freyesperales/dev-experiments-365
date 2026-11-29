@@ -675,7 +675,7 @@
     out.branchStatus = d.status || null; out.supportEnds = d.date_end || null;
     var low = item.kind === 'curl' || item.kind === 'imagemagick';
     var end = /^\d{4}-\d{2}-\d{2}$/.test(d.date_end || '') ? Date.parse(d.date_end + 'T23:59:59Z') : null;
-    if (low) end = null;
+    if (low) { end = null; out.supportEnds = null; }
     if (end !== null && end < ctx.now) push(item.kind === 'php' ? 'high' : low ? 'low' : 'medium', 'server-eol', L.srvEol(label, d.date_end), L.srvEolFix(label, item.kind), { supportEnds: d.date_end });
     else if (end !== null && (end - ctx.now) / DAY <= EOL_SOON_DAYS) push(low ? 'low' : 'medium', 'server-eol-soon', L.srvEolSoon(label, d.date_end, Math.max(0, Math.ceil((end - ctx.now) / DAY))), L.srvEolSoonFix(item.kind), { supportEnds: d.date_end });
     else if (d.status === 's' && end !== null) push('info', 'server-security-only', L.srvSecOnly(label, d.date_end), L.srvSecOnlyFix, { supportEnds: d.date_end });
