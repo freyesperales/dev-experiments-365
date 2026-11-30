@@ -1,0 +1,1 @@
+{"name":"matasellos","version":"1.0.0","description":"Paste the headers of an email or the bounce you got: why it failed SPF, DKIM or DMARC, in plain words, and what to fix. Offline, zero dependencies.","bin":{"matasellos":"matasellos.js"},"scripts":{"test":"node --test test/*.test.js"},"license":"MIT","engines":{"node":">=18"}}

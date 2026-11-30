@@ -243,5 +243,10 @@
     "n": 113,
     "slug": "vigia-1.1",
     "hook": "Your WordPress site is more than its plugins: paste Site Health and Vigía 1.1 tells you whether your PHP, web server and database still get security fixes (PHP 8.2 stops on 31 December 2026) and what to ask your hosting provider. Only release branches leave your computer."
+  },
+  {
+    "n": 114,
+    "slug": "matasellos",
+    "hook": "Your email went to spam or bounced? Paste its headers or the bounce into Matasellos and see in plain words why SPF, DKIM or DMARC failed (a newsletter tool signing with its own domain, a mailing list, forwarding, a changed body) and what to fix. Gmail and Microsoft codes explained; nothing leaves your browser."
   }
 ]

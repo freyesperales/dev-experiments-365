@@ -1,5 +1,5 @@
 {
-  "last_number": 113,
+  "last_number": 114,
   "entries": [
     {
       "n": 1,
@@ -1040,6 +1040,20 @@
       "research_links": 20,
       "minutes": 13,
       "depth_gate": "PASS: 20 sources in RESEARCH.md accessed 2026-11-29, 7 re-opened by the main agent (CISA KEV JSON, wordpress.org version-check, WPVulnerability server endpoints and 2026-11-23 changelog, Patchstack WP Rocket advisory, php.net supported versions, WordPress class-wp-debug-data.php); 3 scouts in parallel; 22/22 tests, mutation checks on the two bug fixes fail as expected; live run equals recorded offline run; elapsed 13 min."
+    },
+    {
+      "n": 114,
+      "date": "2026-11-30",
+      "title": "Matasellos — paste the headers of an email or the bounce you got: why it failed SPF, DKIM or DMARC in plain words and what to fix; trusts only the top Authentication-Results (RFC 8601) and reports forged lower ones; who is who (From, return address, every DKIM d=) with relaxed alignment; the story behind a failure (mailing list that changed the body, forwarding via SRS/ARC/Google Groups, sending service signing with its own domain, Google Workspace or Microsoft 365 default key, body changed after signing, own DKIM key failing, no proof at all); Gmail bounce codes from Google's page updated 2026-11-10 (5.7.26 in three variants, 4.7.26, 4.7.32/5.7.32, 4.7.27/5.7.27, 4.7.30/5.7.30, 4.7.40/5.7.40, PTR, SPF suspicious entries, TLS) and Microsoft 550 5.7.515, 5.7.509 and the AS9031519 rejections of 6–9 November 2026; the original message inside a bounce signed only by the hosting provider; every Microsoft compauth reason (incl. 130 ARC override), bestguesspass, SFV and CAT; ARC chain shown as a hint (IETF draft to Historic, 2026-10-21) with Gmail's own inbound seal not mistaken for forwarding; DKIM l=, rsa-sha1 and unsigned From; 'pass is not honesty' note on every pass (Talos, October 2026); English/Spanish; browser demo that blocks its own network access + zero-dep Node CLI",
+      "kind": "tool",
+      "theme": "email authentication (reading message headers and bounces: SPF/DKIM/DMARC alignment, ARC, Gmail and Microsoft codes)",
+      "repo_url": "https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-114",
+      "demo_url": "https://freyesperales.github.io/dev-experiments-365/experiments/experiment-114/",
+      "mode": "monorepo",
+      "status": "completed",
+      "research_links": 20,
+      "minutes": 14,
+      "depth_check": "pass (14 min, 20 links, 4 primary fetched by lead, 22/22 tests, demo checked headless)"
     }
   ]
 }

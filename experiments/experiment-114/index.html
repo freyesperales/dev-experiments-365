@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- This policy is the proof that nothing leaves the page: connect-src 'none' blocks every network request from scripts. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Matasellos — why did my email go to spam or bounce?</title>
+<meta name="description" content="Paste the headers of an email, or the bounce you got. See in plain words why it failed SPF, DKIM or DMARC, who really sent it, and what to fix. Runs in your browser; nothing is uploaded.">
+<style>
+  :root { --bg:#f4f3ef; --card:#fdfcf9; --ink:#1f1d18; --soft:#5f5a50; --line:#d9d4c8; --accent:#8a3b12; --fix:#b42318; --fix-bg:#fdecea; --check:#955607; --check-bg:#fdf3dc; --ok:#2f6b1d; --ok-bg:#eaf5e3; --info:#475467; --info-bg:#eceff2; --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#151411; --card:#1d1b17; --ink:#eeeae2; --soft:#aaa496; --line:#36322b; --accent:#f0a070; --fix:#ff8a80; --fix-bg:#3b1512; --check:#f5c462; --check-bg:#3a2a0c; --ok:#a8d98a; --ok-bg:#1c2b14; --info:#b8c0cc; --info-bg:#242a30; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: 28px 16px 56px; }
+  header { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; letter-spacing: -0.02em; color: var(--accent); }
+  .hook { margin: 0 0 18px; color: var(--soft); max-width: 66ch; }
+  h2 { font-size: 1.15rem; margin: 28px 0 10px; }
+  button { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  .lang { display:flex; gap:6px; flex:none; }
+  textarea { width: 100%; min-height: 220px; font: 13px/1.45 var(--mono); color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; resize: vertical; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin: 10px 0; }
+  .row small, .private { color: var(--soft); font-size: .9rem; }
+  details.how { margin: 6px 0 12px; color: var(--soft); font-size: .93rem; }
+  details.how summary { cursor: pointer; color: var(--ink); }
+  details.how ul { margin: 6px 0 0; padding-left: 20px; }
+  .verdict { margin-top: 18px; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); }
+  .verdict strong { font-size: 1.25rem; display:block; }
+  .verdict.fix { border-color: var(--fix); background: var(--fix-bg); } .verdict.fix strong { color: var(--fix); }
+  .verdict.check { border-color: var(--check); background: var(--check-bg); } .verdict.check strong { color: var(--check); }
+  .verdict.ok { border-color: var(--ok); background: var(--ok-bg); } .verdict.ok strong { color: var(--ok); }
+  table.who { width:100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: .95rem; }
+  table.who th, table.who td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+  table.who th { width: 38%; color: var(--soft); font-weight: 500; }
+  table.who tr:last-child th, table.who tr:last-child td { border-bottom: 0; }
+  .tag { display:inline-block; font-size: .75rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; margin-left: 6px; }
+  .tag.yes { color: var(--ok); background: var(--ok-bg); } .tag.no { color: var(--fix); background: var(--fix-bg); } .tag.mid { color: var(--info); background: var(--info-bg); }
+  code, .mono { font-family: var(--mono); font-size: .9em; }
+  .group { border: 1px solid var(--line); border-left-width: 5px; border-radius: 10px; background: var(--card); padding: 12px 14px; margin: 10px 0; }
+  .group.fix { border-left-color: var(--fix); } .group.check { border-left-color: var(--check); } .group.ok { border-left-color: var(--ok); } .group.info { border-left-color: var(--info); }
+  .top { display:flex; flex-wrap:wrap; gap: 6px 10px; align-items: baseline; }
+  .chip { font-size: .72rem; font-weight: 700; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; }
+  .chip.fix { color: var(--fix); background: var(--fix-bg); } .chip.check { color: var(--check); background: var(--check-bg); } .chip.ok { color: var(--ok); background: var(--ok-bg); } .chip.info { color: var(--info); background: var(--info-bg); }
+  .title { font-weight: 600; overflow-wrap: anywhere; }
+  .group p { margin: 6px 0 0; overflow-wrap: anywhere; }
+  .group p.fixline { padding-left: 10px; border-left: 2px solid var(--line); }
+  a { color: var(--accent); overflow-wrap: anywhere; }
+  footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--soft); font-size: .88rem; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Matasellos</h1>
+      <p class="hook" data-t="hook">Your email went to spam or bounced? Paste its headers, or the bounce you got, and see in plain words why it failed SPF, DKIM or DMARC, who really sent it, and what to fix.</p>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="l-en" aria-pressed="true">EN</button>
+      <button type="button" id="l-es" aria-pressed="false">ES</button>
+    </div>
+  </header>
+
+  <label for="input" class="title" data-t="label">Headers or bounce</label>
+  <details class="how">
+    <summary data-t="how">How do I get the headers?</summary>
+    <ul>
+      <li data-t="how1">Gmail: open the message, ⋮ menu, "Show original", copy everything.</li>
+      <li data-t="how2">Outlook on the web: ... menu, View, "View message details".</li>
+      <li data-t="how3">Outlook for Windows: open the message, File, Properties, "Internet headers".</li>
+      <li data-t="how4">Apple Mail: View, Message, "All Headers".</li>
+      <li data-t="how5">A bounce: open it and copy the whole text, including the original message part if there is one.</li>
+    </ul>
+  </details>
+  <textarea id="input" spellcheck="false" autocomplete="off" placeholder="Authentication-Results: ...&#10;Received: ...&#10;From: ..."></textarea>
+  <div class="row">
+    <button type="button" class="primary" id="go" data-t="go">Explain it</button>
+    <small data-t="try">Try an example:</small>
+    <button type="button" data-demo="newsletter" data-t="d1">Newsletter to spam</button>
+    <button type="button" data-demo="mailinglist" data-t="d2">Mailing list</button>
+    <button type="button" data-demo="microsoft" data-t="d3">Microsoft 365</button>
+    <button type="button" data-demo="bounce" data-t="d4">Gmail bounce</button>
+    <button type="button" data-demo="pass" data-t="d5">All good</button>
+  </div>
+  <p class="private" data-t="private">Runs only in your browser. This page blocks its own network access, so the headers you paste never leave your computer.</p>
+
+  <section id="out" hidden aria-live="polite">
+    <div id="verdict" class="verdict"><strong id="vtext"></strong><span id="vkind" class="private"></span></div>
+    <h2 id="who-h" data-t="who">Who is who</h2>
+    <table class="who" id="who"></table>
+    <h2 data-t="found">What we found</h2>
+    <div id="findings"></div>
+  </section>
+
+  <footer>
+    <p data-t="foot1">Reads the receiver's own verdict (the top Authentication-Results line), Gmail and Microsoft bounce codes, Microsoft's compauth reasons and spam fields, ARC chains and DKIM signatures. It does not look anything up in DNS and cannot verify signatures itself: it explains what the receiving server already decided.</p>
+    <p>Daily Security Lab · Experiment 114 of <a href="https://github.com/freyesperales/dev-experiments-365">dev-experiments-365</a> — built by an AI agent directed by Francisco Reyes (farp.dev) · <a href="https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-114">code (MIT)</a></p>
+  </footer>
+</main>
+<script src="matasellos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
