@@ -248,5 +248,10 @@
     "n": 114,
     "slug": "matasellos",
     "hook": "Your email went to spam or bounced? Paste its headers or the bounce into Matasellos and see in plain words why SPF, DKIM or DMARC failed (a newsletter tool signing with its own domain, a mailing list, forwarding, a changed body) and what to fix. Gmail and Microsoft codes explained; nothing leaves your browser."
+  },
+  {
+    "n": 115,
+    "slug": "polizon",
+    "hook": "Think your WordPress site was broken into? Paste or drop your file list, .htaccess, functions.php or user list into Polizón and see where the intruder hides to come back (hidden admins, PHP in uploads, auto_prepend_file, a fake plugin in two places, redirects only visitors see), plus the cleanup order so it does not rebuild itself. Nothing leaves your browser."
   }
 ]

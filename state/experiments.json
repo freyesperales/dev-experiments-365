@@ -1,5 +1,5 @@
 {
-  "last_number": 114,
+  "last_number": 115,
   "entries": [
     {
       "n": 1,
@@ -1054,6 +1054,20 @@
       "research_links": 20,
       "minutes": 14,
       "depth_check": "pass (14 min, 20 links, 4 primary fetched by lead, 22/22 tests, demo checked headless)"
+    },
+    {
+      "n": 115,
+      "date": "2026-12-01",
+      "title": "Polizón — think your WordPress site was broken into? Paste or drop a file list, .htaccess, .user.ini, functions.php or the user list: where an intruder hides to come back (PHP in uploads, hidden dot-named PHP, hex-named ZIP bundles, root files imitating core like wp-user.php, loose PHP in wp-content, every drop-in with its usual owner, the same plugin in mu-plugins and plugins, published indicator names wp-compat/DebugMaster/hyper-engine-kit/adminbackup), auto_prepend_file in .user.ini/.htaccess (Wordfence WAF recognised), search-engine-only and phone-only redirects, images run as PHP, a changed BEGIN WordPress block, PHP backdoor shapes (request data into eval/system/include, eval of decoded text, preg_replace /e, include of a hidden file, admins created with fixed credentials or while hiding users, @wordpress.org addresses, default role administrator, fixed-ID logins, security plugins switched off, cloaked redirects with a login-redirect guard), administrators created in the last 60 days, WordPress version vs 7.1.5; the cleanup order from Sucuri's SC write-up (30 Sep 2026) and read-only next checks (verify-checksums --include-root, capabilities meta keys, triggers, cron); English/Spanish; browser demo that blocks its own network access + zero-dep Node CLI",
+      "kind": "tool",
+      "theme": "CMS and e-commerce: WordPress (ISO week 49, odd) — post-intrusion persistence triage (hidden admins, prepend, drop-ins, twin plugins, cloaked redirects)",
+      "repo_url": "https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-115",
+      "demo_url": "https://freyesperales.github.io/dev-experiments-365/experiments/experiment-115/",
+      "mode": "monorepo",
+      "status": "completed",
+      "research_links": 25,
+      "minutes": 15,
+      "depth_check": "pass: 25 distinct links fetched this run (15 fetched and read by the lead, all primary), tests 18/18, demo checked headless (Playwright)"
     }
   ]
 }

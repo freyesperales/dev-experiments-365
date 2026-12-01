@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- This policy is the proof that nothing leaves the page: connect-src 'none' blocks every network request from scripts. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Polizón — was my WordPress site broken into?</title>
+<meta name="description" content="Paste a file list, .htaccess, .user.ini, functions.php or the user list of your WordPress site. See where an intruder could be hiding (hidden admins, PHP in uploads, auto_prepend_file, fake plugins, redirects only visitors see) and the cleanup order. Runs in your browser; nothing is uploaded.">
+<style>
+  :root { --bg:#f3f2ee; --card:#fcfbf8; --ink:#1c1c1a; --soft:#5d5a52; --line:#d8d4c9; --accent:#1f4e79; --fix:#b42318; --fix-bg:#fdecea; --check:#955607; --check-bg:#fdf3dc; --ok:#2f6b1d; --ok-bg:#eaf5e3; --info:#475467; --info-bg:#eceff2; --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#131416; --card:#1b1d20; --ink:#eceae4; --soft:#a8a59c; --line:#34363a; --accent:#8cbcf0; --fix:#ff8a80; --fix-bg:#3b1512; --check:#f5c462; --check-bg:#3a2a0c; --ok:#a8d98a; --ok-bg:#1c2b14; --info:#b8c0cc; --info-bg:#242a30; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 28px 16px 56px; }
+  header { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; letter-spacing: -0.02em; color: var(--accent); }
+  .hook { margin: 0 0 18px; color: var(--soft); max-width: 68ch; }
+  h2 { font-size: 1.15rem; margin: 28px 0 10px; }
+  button { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  button:focus-visible, textarea:focus-visible, input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  @media (prefers-color-scheme: dark) { button.primary { color: #0d1a26; } }
+  .lang { display:flex; gap:6px; flex:none; }
+  textarea { width: 100%; min-height: 230px; font: 13px/1.45 var(--mono); color: var(--ink); background: var(--card); border: 1px dashed var(--line); border-radius: 10px; padding: 12px; resize: vertical; }
+  textarea.drag { border-color: var(--accent); background: var(--info-bg); }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin: 10px 0; }
+  .row small, .private { color: var(--soft); font-size: .9rem; }
+  input[type=file] { position:absolute; width:1px; height:1px; opacity:0; }
+  label.filebtn { border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; cursor: pointer; background: var(--card); }
+  details.how { margin: 6px 0 12px; color: var(--soft); font-size: .93rem; }
+  details.how summary { cursor: pointer; color: var(--ink); }
+  details.how ul { margin: 6px 0 0; padding-left: 20px; }
+  details.how code { overflow-wrap:anywhere; }
+  .loaded { font-size: .88rem; color: var(--soft); margin: 4px 0 0; }
+  .verdict { margin-top: 18px; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); }
+  .verdict strong { font-size: 1.2rem; display:block; }
+  .verdict.fix { border-color: var(--fix); background: var(--fix-bg); } .verdict.fix strong { color: var(--fix); }
+  .verdict.check { border-color: var(--check); background: var(--check-bg); } .verdict.check strong { color: var(--check); }
+  .verdict.ok { border-color: var(--ok); background: var(--ok-bg); } .verdict.ok strong { color: var(--ok); }
+  code, .mono { font-family: var(--mono); font-size: .9em; }
+  .group { border: 1px solid var(--line); border-left-width: 5px; border-radius: 10px; background: var(--card); padding: 12px 14px; margin: 10px 0; }
+  .group.fix { border-left-color: var(--fix); } .group.check { border-left-color: var(--check); } .group.ok { border-left-color: var(--ok); } .group.info { border-left-color: var(--info); }
+  .top { display:flex; flex-wrap:wrap; gap: 6px 10px; align-items: baseline; }
+  .chip { font-size: .72rem; font-weight: 700; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; }
+  .chip.fix { color: var(--fix); background: var(--fix-bg); } .chip.check { color: var(--check); background: var(--check-bg); } .chip.ok { color: var(--ok); background: var(--ok-bg); } .chip.info { color: var(--info); background: var(--info-bg); }
+  .title { font-weight: 600; overflow-wrap: anywhere; }
+  .src { color: var(--soft); font-size: .85rem; font-family: var(--mono); overflow-wrap:anywhere; }
+  .group p { margin: 6px 0 0; overflow-wrap: anywhere; }
+  .group p.fixline { padding-left: 10px; border-left: 2px solid var(--line); }
+  .group ul.items { margin: 6px 0 0; padding-left: 18px; font-family: var(--mono); font-size: .84rem; overflow-wrap:anywhere; }
+  ol.steps li, ul.next li { margin: 6px 0; overflow-wrap: anywhere; }
+  ul.next { list-style: none; padding: 0; }
+  ul.next code { display:block; padding: 6px 8px; background: var(--card); border: 1px solid var(--line); border-radius: 6px; white-space: pre-wrap; }
+  a { color: var(--accent); overflow-wrap: anywhere; }
+  footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--soft); font-size: .88rem; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Polizón</h1>
+      <p class="hook" data-t="hook">Think your WordPress site was broken into? Paste or drop a file list, your .htaccess or .user.ini, the theme's functions.php or the user list. See where an intruder could be hiding so they can come back, and the order to clean it so it does not rebuild itself.</p>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="l-en" aria-pressed="true">EN</button>
+      <button type="button" id="l-es" aria-pressed="false">ES</button>
+    </div>
+  </header>
+
+  <label for="input" class="title" data-t="label">Files, settings, code or users</label>
+  <details class="how">
+    <summary data-t="how">What can I paste, and how do I get it?</summary>
+    <ul>
+      <li data-t="how1">File list: in your hosting's terminal, in the folder with wp-config.php: find . -type f -printf "%TY-%Tm-%Td %TH:%TM %p\n"  (or just find . -type f, or ls -laR).</li>
+      <li data-t="how2">Files: drop .htaccess, .user.ini, functions.php or any suspicious PHP file here, or use "Choose files". Several at once is fine.</li>
+      <li data-t="how3">Several files in one paste: head -n 100000 .htaccess .user.ini wp-content/themes/*/functions.php</li>
+      <li data-t="how4">Users: wp user list --fields=ID,user_login,user_email,user_registered,roles --format=csv</li>
+      <li data-t="how5">No terminal? Your hosting's file manager can download .htaccess and functions.php; open them and paste here.</li>
+    </ul>
+  </details>
+  <textarea id="input" spellcheck="false" autocomplete="off" placeholder="./wp-content/uploads/2026/11/...&#10;php_value auto_prepend_file ...&#10;&lt;?php ..."></textarea>
+  <p class="loaded" id="loaded" hidden></p>
+  <div class="row">
+    <button type="button" class="primary" id="go" data-t="go">Look for stowaways</button>
+    <input type="file" id="file" multiple>
+    <label for="file" class="filebtn" data-t="choose">Choose files</label>
+    <button type="button" id="clear" data-t="clear">Clear</button>
+  </div>
+  <div class="row">
+    <small data-t="try">Try an example:</small>
+    <button type="button" data-demo="all" data-t="d1">Infected site</button>
+    <button type="button" data-demo="functions" data-t="d2">Hidden admin</button>
+    <button type="button" data-demo="htaccess" data-t="d3">Redirect only visitors see</button>
+    <button type="button" data-demo="clean" data-t="d4">Clean site</button>
+  </div>
+  <p class="private" data-t="private">Runs only in your browser. This page blocks its own network access, so what you paste or drop never leaves your computer. It only reads files; it never changes anything on your site.</p>
+
+  <section id="out" hidden aria-live="polite">
+    <div id="verdict" class="verdict"><strong id="vtext"></strong><span id="vread" class="private"></span></div>
+    <h2 data-t="found">What we found</h2>
+    <div id="findings"></div>
+    <section id="cleanup-s" hidden>
+      <h2 data-t="cleanup">Cleanup order (do it in one pass, or it rebuilds itself)</h2>
+      <ol class="steps" id="cleanup"></ol>
+    </section>
+    <h2 data-t="next">Next read-only checks</h2>
+    <ul class="next" id="next"></ul>
+  </section>
+
+  <footer>
+    <p data-t="foot1">Polizón looks for the shapes attackers leave behind; it is not an antivirus. A clean result does not prove a site is clean, and a finding is a lead for a person to read, not a verdict. The cleanup order follows Sucuri's write-up of the self-healing SC malware (30 Sep 2026) and WordPress's "My site was hacked" guide.</p>
+    <p>Daily Security Lab · Experiment 115 of <a href="https://github.com/freyesperales/dev-experiments-365">dev-experiments-365</a> — built by an AI agent directed by Francisco Reyes (farp.dev) · <a href="https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-115">code (MIT)</a></p>
+  </footer>
+</main>
+<script src="polizon.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
