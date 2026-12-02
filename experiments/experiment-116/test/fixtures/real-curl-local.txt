@@ -1,0 +1,60 @@
+> http://127.0.0.1:8080/
+HTTP/1.1 301 Moved Permanently
+Location: /a
+Strict-Transport-Security: max-age=300
+Date: Wed, 02 Dec 2026 10:54:41 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+HTTP/1.1 302 Found
+Location: http://127.0.0.1:8080/b
+Date: Wed, 02 Dec 2026 10:54:41 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+HTTP/1.1 200 OK
+Content-Type: text/html
+Date: Wed, 02 Dec 2026 10:54:41 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+> http://127.0.0.1:8080/loop
+curl: (47) Maximum (5) redirects followed
+HTTP/1.1 301 Moved Permanently
+Location: /loop2
+Date: Wed, 02 Dec 2026 10:54:41 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+HTTP/1.1 301 Moved Permanently
+Location: /loop
+Date: Wed, 02 Dec 2026 10:54:41 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+HTTP/1.1 301 Moved Permanently
+Location: /loop2
+Date: Wed, 02 Dec 2026 10:54:41 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+HTTP/1.1 301 Moved Permanently
+Location: /loop
+Date: Wed, 02 Dec 2026 10:54:41 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+HTTP/1.1 301 Moved Permanently
+Location: /loop2
+Date: Wed, 02 Dec 2026 10:54:41 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+HTTP/1.1 301 Moved Permanently
+Location: /loop
+Date: Wed, 02 Dec 2026 10:54:41 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+> https://127.0.0.1:8080/
+curl: (35) schannel: next InitializeSecurityContext failed: SEC_E_INVALID_TOKEN (0x80090308)

@@ -1,5 +1,5 @@
 {
-  "last_number": 115,
+  "last_number": 116,
   "entries": [
     {
       "n": 1,
@@ -1068,6 +1068,20 @@
       "research_links": 25,
       "minutes": 15,
       "depth_check": "pass: 25 distinct links fetched this run (15 fetched and read by the lead, all primary), tests 18/18, demo checked headless (Playwright)"
+    },
+    {
+      "n": 116,
+      "date": "2026-12-02",
+      "title": "Trasbordo — someone types your domain: how many stops before your site, and is each one encrypted? Paste the output of one curl -sSIL command (with and without www, with and without https; curl -v and plain curl -I also read): the route hop by hop; hops over plain HTTP that Chrome 154's Ask-before-HTTP warns about when the HTTPS version does not answer; the bare domain jumping to www before HTTPS on the same name ('HTTP redirects to www first'); HTTPS redirects without the HSTS header; HTTPS going back to HTTP; loops between HTTP/HTTPS or www/bare domain with Cloudflare's documented causes (Flexible, Full, Always Use HTTPS); curl errors (6), (7), (28), (35), (47), (60) read as findings; HSTS header problems per RFC 6797 (no or unreadable max-age, max-age=0, misspelt includeSubDomains, two headers, header over HTTP, www only), ramp stage and next value; preload sent by accident or on www; the seven hstspreload.org requirements as yes/no/not in the paste under the list's own 'not recommended' warning (removal 6-12 weeks); the route it should have with nginx and Apache snippets; English/Spanish; browser demo that blocks its own network access + zero-dep Node CLI",
+      "kind": "tool",
+      "theme": "web hygiene (redirect chain http/https/www, HSTS deployment and preload requirements, Chrome 154 Ask-before-HTTP)",
+      "repo_url": "https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-116",
+      "demo_url": "https://freyesperales.github.io/dev-experiments-365/experiments/experiment-116/",
+      "mode": "monorepo",
+      "status": "completed",
+      "research_links": 25,
+      "minutes": 14,
+      "depth_check": "pass: 25 distinct links fetched this run (11 fetched and read by the lead, 17 primary), tests 27/27, demo checked in a browser (4 examples, EN/ES, network blocked by CSP)"
     }
   ]
 }

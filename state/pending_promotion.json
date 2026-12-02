@@ -253,5 +253,10 @@
     "n": 115,
     "slug": "polizon",
     "hook": "Think your WordPress site was broken into? Paste or drop your file list, .htaccess, functions.php or user list into Polizón and see where the intruder hides to come back (hidden admins, PHP in uploads, auto_prepend_file, a fake plugin in two places, redirects only visitors see), plus the cleanup order so it does not rebuild itself. Nothing leaves your browser."
+  },
+  {
+    "n": 116,
+    "slug": "trasbordo",
+    "hook": "Someone types your domain: how many stops before your site, and is each one encrypted? Paste the output of one curl command into Trasbordo and see the route hop by hop: plain-HTTP hops that Chrome 154 now warns about, HTTPS redirects without the HSTS header, redirect loops, and the HSTS preload requirements explained before you tick the box. Nothing leaves your browser."
   }
 ]
