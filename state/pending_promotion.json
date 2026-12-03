@@ -258,5 +258,10 @@
     "n": 116,
     "slug": "trasbordo",
     "hook": "Someone types your domain: how many stops before your site, and is each one encrypted? Paste the output of one curl command into Trasbordo and see the route hop by hop: plain-HTTP hops that Chrome 154 now warns about, HTTPS redirects without the HSTS header, redirect loops, and the HSTS preload requirements explained before you tick the box. Nothing leaves your browser."
+  },
+  {
+    "n": 117,
+    "slug": "timbre",
+    "hook": "An n8n workflow has doors: a webhook, a form, a chat, an MCP server, an inbox. Paste the workflow JSON into Timbre and see who can ring each one (in n8n they all start without a password) and what a stranger reaches once inside: a command on your server, your data, an AI agent and its tools. Also the keys written in plain text and what travels with the file when you share it. Nothing leaves your browser."
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "last_number": 116,
+  "last_number": 117,
   "entries": [
     {
       "n": 1,
@@ -1082,6 +1082,20 @@
       "research_links": 25,
       "minutes": 14,
       "depth_check": "pass: 25 distinct links fetched this run (11 fetched and read by the lead, 17 primary), tests 27/27, demo checked in a browser (4 examples, EN/ES, network blocked by CSP)"
+    },
+    {
+      "n": 117,
+      "date": "2026-12-03",
+      "title": "Timbre — an n8n workflow has doors: who can ring each one, and what does a stranger reach? Paste the workflow JSON: Webhook, Form, Chat and MCP Server triggers with their authentication (all four default to None in the n8n source; a missing field means None; chat private until made public; IP allowlist counts as a lock); inbox and chat-app triggers as untrusted text; the path from each door to Execute Command/SSH (command built from an expression = fix), files, SQL with an expression in the query, HTTP Request with a request-dependent address; every AI agent on the way with its tools and what they add up to (code or commands, private data plus a way out = the lethal trifecta, tools hidden in a sub-workflow or external MCP server); an MCP server without authentication with the tools it offers; about 15 key formats and secret-named headers shown shortened; pinned test data, instance id, credential names and webhook paths that travel with the file; a clean copy to share; optional n8n version against nine critical advisories (GitHub Advisory Database) and the CISA exploited-flaws entry; English/Spanish; browser demo that blocks its own network access + zero-dep Node CLI",
+      "kind": "tool",
+      "theme": "AI agents (n8n automation workflows: public triggers without authentication, reach to commands and data, agent tool combinations and prompt injection, plaintext keys, share leaks)",
+      "repo_url": "https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-117",
+      "demo_url": "https://freyesperales.github.io/dev-experiments-365/experiments/experiment-117/",
+      "mode": "monorepo",
+      "status": "completed",
+      "research_links": 49,
+      "minutes": 16,
+      "depth_check": "pass: 49 distinct links in RESEARCH.md opened this run (31 fetched and read by the lead with curl, 34 primary: n8n source, GitHub advisories, CISA catalogue, n8n docs), tests 28/28, demo scripts exercised in a simulated DOM (4 examples, EN/ES); not opened in a real browser (Playwright not installed, preview server not available in this run)"
     }
   ]
 }
