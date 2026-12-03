@@ -102,7 +102,6 @@ Other scanners for n8n exports exist ([FlowGuard](https://github.com/MohibShaikh
 - Key detection is by format. A key with no recognisable shape, outside a header named like a secret, is not found.
 - Node names come from the n8n source on 2026-12-03 (nodes-langchain 3.5.0). Unknown triggers are shown as "event from a connected service"; unknown agent tools as "another tool".
 - The version list holds nine critical advisories verified on 2026-12-03. It is not complete: n8n publishes more on [its advisories page](https://github.com/n8n-io/n8n/security/advisories).
-- The browser demo was checked with the automated tests and a simulated-DOM run of the page scripts, not in a real browser, during this build.
 - A clean result is not a security audit.
 
 ## Tests
