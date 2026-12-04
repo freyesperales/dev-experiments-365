@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- This policy is the proof that nothing leaves the page: connect-src 'none' blocks every network request from scripts. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Cuarentena — how long does your project wait before installing a version published a minute ago?</title>
+<meta name="description" content="Paste your .npmrc, pnpm-workspace.yaml, .yarnrc.yml, bunfig.toml, uv.toml, pip.conf, composer.json, renovate.json or dependabot.yml. See, in days, how long each tool waits before it installs a newly published version (npm counts days, pnpm minutes, Bun seconds), which protections are switched off, and the exact line to add. Runs in your browser; nothing is uploaded.">
+<style>
+  :root { --bg:#f3f2ee; --card:#fcfbf8; --ink:#1c1c1a; --soft:#5d5a52; --line:#d8d4c9; --accent:#1f5f5b; --fix:#b42318; --fix-bg:#fdecea; --check:#955607; --check-bg:#fdf3dc; --ok:#2f6b1d; --ok-bg:#eaf5e3; --info:#475467; --info-bg:#eceff2; --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#131416; --card:#1b1d20; --ink:#eceae4; --soft:#a8a59c; --line:#34363a; --accent:#8fd6cf; --fix:#ff8a80; --fix-bg:#3b1512; --check:#f5c462; --check-bg:#3a2a0c; --ok:#a8d98a; --ok-bg:#1c2b14; --info:#b8c0cc; --info-bg:#242a30; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 28px 16px 56px; }
+  header { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; letter-spacing: -0.02em; color: var(--accent); }
+  .hook { margin: 0 0 18px; color: var(--soft); max-width: 68ch; }
+  h2 { font-size: 1.15rem; margin: 28px 0 10px; }
+  button { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  button:focus-visible, textarea:focus-visible, input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  @media (prefers-color-scheme: dark) { button.primary { color: #06201e; } }
+  .lang { display:flex; gap:6px; flex:none; }
+  textarea { width: 100%; min-height: 230px; font: 13px/1.45 var(--mono); color: var(--ink); background: var(--card); border: 1px dashed var(--line); border-radius: 10px; padding: 12px; resize: vertical; }
+  textarea.drag { border-color: var(--accent); background: var(--info-bg); }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin: 10px 0; }
+  .row small, .private { color: var(--soft); font-size: .9rem; }
+  input[type=file] { position:absolute; width:1px; height:1px; opacity:0; }
+  label.filebtn { border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; cursor: pointer; background: var(--card); }
+  details.how { margin: 6px 0 12px; color: var(--soft); font-size: .93rem; }
+  details.how summary { cursor: pointer; color: var(--ink); }
+  details.how ul { margin: 6px 0 0; padding-left: 20px; }
+  details.how code { overflow-wrap:anywhere; }
+  .loaded { font-size: .88rem; color: var(--soft); margin: 4px 0 0; }
+  .verdict { margin-top: 18px; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); }
+  .verdict strong { font-size: 1.2rem; display:block; }
+  .verdict.fix { border-color: var(--fix); background: var(--fix-bg); } .verdict.fix strong { color: var(--fix); }
+  .verdict.check { border-color: var(--check); background: var(--check-bg); } .verdict.check strong { color: var(--check); }
+  .verdict.ok { border-color: var(--ok); background: var(--ok-bg); } .verdict.ok strong { color: var(--ok); }
+  code, .mono { font-family: var(--mono); font-size: .9em; }
+  .group { border: 1px solid var(--line); border-left-width: 5px; border-radius: 10px; background: var(--card); padding: 12px 14px; margin: 10px 0; }
+  .group.fix { border-left-color: var(--fix); } .group.check { border-left-color: var(--check); } .group.ok { border-left-color: var(--ok); } .group.info { border-left-color: var(--info); }
+  .top { display:flex; flex-wrap:wrap; gap: 6px 10px; align-items: baseline; }
+  .chip { font-size: .72rem; font-weight: 700; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; }
+  .chip.fix { color: var(--fix); background: var(--fix-bg); } .chip.check { color: var(--check); background: var(--check-bg); } .chip.ok { color: var(--ok); background: var(--ok-bg); } .chip.info { color: var(--info); background: var(--info-bg); }
+  .title { font-weight: 600; overflow-wrap: anywhere; }
+  .src { color: var(--soft); font-size: .85rem; font-family: var(--mono); overflow-wrap:anywhere; }
+  .group p { margin: 6px 0 0; overflow-wrap: anywhere; }
+  .group p.fixline { padding-left: 10px; border-left: 2px solid var(--line); }
+  .group ul.items { margin: 6px 0 0; padding-left: 18px; font-family: var(--mono); font-size: .84rem; overflow-wrap:anywhere; }
+  ol.steps li, ul.next li { margin: 6px 0; overflow-wrap: anywhere; }
+  ul.next { list-style: none; padding: 0; }
+  ul.next code { display:block; padding: 6px 8px; background: var(--card); border: 1px solid var(--line); border-radius: 6px; white-space: pre-wrap; }
+  a { color: var(--accent); overflow-wrap: anywhere; }
+  footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--soft); font-size: .88rem; }
+  input[type=text] { font: 15px/1.4 var(--mono); color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; min-width: 0; flex: 1 1 220px; }
+  pre.cmd, pre.conf { margin: 8px 0; padding: 10px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; font: 13px/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .step { font-weight: 600; margin: 18px 0 4px; }
+  .routebox { border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: 10px 14px; margin: 10px 0; }
+  .routebox h3 { font-size: .95rem; margin: 0 0 6px; font-weight: 600; overflow-wrap:anywhere; }
+  ol.hops { list-style: none; margin: 0; padding: 0; }
+  ol.hops li { display:flex; flex-wrap:wrap; gap: 4px 8px; align-items: baseline; padding: 5px 0 5px 12px; border-left: 3px solid var(--ok); margin-left: 4px; font-family: var(--mono); font-size: .86rem; overflow-wrap:anywhere; }
+  ol.hops li.plain { border-left-color: var(--check); } ol.hops li.bad, ol.hops li.err { border-left-color: var(--fix); }
+  ol.hops .st { font-weight: 700; } ol.hops .tag { font-family: system-ui, sans-serif; font-size: .74rem; padding: 1px 7px; border-radius: 999px; background: var(--info-bg); color: var(--info); }
+  ol.hops .tag.no { background: var(--check-bg); color: var(--check); } ol.hops .tag.yes { background: var(--ok-bg); color: var(--ok); } ol.hops .tag.bad { background: var(--fix-bg); color: var(--fix); }
+  ol.hops .arrow { color: var(--soft); }
+  table.pre { border-collapse: collapse; width: 100%; font-size: .93rem; } table.pre td { padding: 6px 8px; border-top: 1px solid var(--line); vertical-align: top; overflow-wrap:anywhere; }
+  table.pre td.s { white-space: nowrap; font-weight: 700; } td.s.pass { color: var(--ok); } td.s.fail { color: var(--fix); } td.s.unknown { color: var(--soft); }
+  .warnbox { border: 1px solid var(--check); background: var(--check-bg); border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+  ul.ideal { list-style:none; padding:0; margin: 6px 0; font-family: var(--mono); font-size: .88rem; } ul.ideal li { margin: 4px 0; overflow-wrap:anywhere; }
+  .door { border: 1px solid var(--line); border-left-width: 5px; border-radius: 10px; background: var(--card); padding: 10px 14px; margin: 10px 0; }
+  .door.fix { border-left-color: var(--fix); } .door.check { border-left-color: var(--check); } .door.ok { border-left-color: var(--ok); } .door.info { border-left-color: var(--info); }
+  .door .who { margin: 4px 0 0; } .door .reach { margin: 4px 0 0; color: var(--soft); font-size: .93rem; overflow-wrap:anywhere; }
+  .wfname { font-size: 1.05rem; margin: 26px 0 0; padding-top: 14px; border-top: 1px solid var(--line); overflow-wrap:anywhere; }
+  textarea#cleanout { min-height: 160px; border-style: solid; }
+  input#ver { flex: 0 1 150px; }
+  [hidden] { display:none !important; }
+  table.wait { border-collapse: collapse; width: 100%; font-size: .93rem; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  table.wait th, table.wait td { padding: 8px 10px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  table.wait thead th { border-top: 0; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; color: var(--soft); }
+  table.wait td.m { font-family: var(--mono); font-size: .86rem; }
+  table.wait td.means { font-weight: 600; } td.means.none, td.means.zero, td.means.trap { color: var(--fix); } td.means.set, td.means.default { color: var(--ok); } td.means.date, td.means.unreadable, td.means.preset, td.means.short { color: var(--check); }
+  .tablewrap { overflow-x: auto; }
+  select { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+  .linebox { display: grid; grid-template-columns: minmax(90px, 130px) 1fr auto; gap: 6px 10px; align-items: start; padding: 8px 0; border-top: 1px solid var(--line); }
+  .linebox .who { font-weight: 600; } .linebox .who small { display: block; font-weight: 400; color: var(--soft); font-family: var(--mono); font-size: .78rem; overflow-wrap: anywhere; }
+  .linebox pre { margin: 0; font: 13px/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .linebox .unit { color: var(--soft); font-size: .8rem; }
+  @media (max-width: 560px) { .linebox { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Cuarentena</h1>
+      <p class="hook" data-t="hook"></p>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="l-en" aria-pressed="true">EN</button>
+      <button type="button" id="l-es" aria-pressed="false">ES</button>
+    </div>
+  </header>
+
+  <p class="step"><label for="input" data-t="s1"></label></p>
+  <details class="how">
+    <summary data-t="how"></summary>
+    <ul>
+      <li data-t="how1"></li>
+      <li data-t="how2"></li>
+      <li data-t="how3"></li>
+    </ul>
+  </details>
+  <textarea id="input" spellcheck="false" autocomplete="off" placeholder="=== .npmrc ===&#10;min-release-age=7&#10;&#10;=== package.json ===&#10;{ ... }"></textarea>
+  <div class="row">
+    <input type="file" id="file" multiple>
+    <label class="filebtn" for="file" data-t="open"></label>
+    <label for="days" data-t="dayslabel"></label>
+    <select id="days">
+      <option value="1">1</option><option value="3">3</option><option value="7" selected>7</option><option value="14">14</option>
+    </select>
+  </div>
+  <div class="row">
+    <button type="button" class="primary" id="go" data-t="go"></button>
+    <button type="button" id="clear" data-t="clear"></button>
+  </div>
+  <div class="row">
+    <small data-t="try"></small>
+    <button type="button" data-demo="mixed" data-t="d1"></button>
+    <button type="button" data-demo="units" data-t="d2"></button>
+    <button type="button" data-demo="php" data-t="d3"></button>
+    <button type="button" data-demo="clean" data-t="d4"></button>
+  </div>
+  <p class="private" data-t="private"></p>
+
+  <section id="out" hidden aria-live="polite">
+    <div id="verdict" class="verdict"><strong id="vtext"></strong></div>
+    <p class="loaded" id="filesread"></p>
+    <h2 id="tabletitle"></h2>
+    <div class="tablewrap"><table class="wait" id="wait"><thead><tr><th id="th1"></th><th id="th2"></th><th id="th3"></th><th id="th4"></th></tr></thead><tbody></tbody></table></div>
+    <h2 id="findtitle"></h2>
+    <div id="results"></div>
+  </section>
+
+  <section id="same-s">
+    <h2 id="sametitle"></h2>
+    <p class="private" data-t="samenote"></p>
+    <div id="same"></div>
+  </section>
+
+  <footer>
+    <p data-t="foot1"></p>
+    <p>Daily Security Lab · Experiment 118 of <a href="https://github.com/freyesperales/dev-experiments-365">dev-experiments-365</a> — built by an AI agent directed by Francisco Reyes (farp.dev) · <a href="https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-118">code (MIT)</a></p>
+  </footer>
+</main>
+<script src="cuarentena.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

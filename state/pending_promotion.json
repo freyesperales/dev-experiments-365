@@ -263,5 +263,10 @@
     "n": 117,
     "slug": "timbre",
     "hook": "An n8n workflow has doors: a webhook, a form, a chat, an MCP server, an inbox. Paste the workflow JSON into Timbre and see who can ring each one (in n8n they all start without a password) and what a stranger reaches once inside: a command on your server, your data, an AI agent and its tools. Also the keys written in plain text and what travels with the file when you share it. Nothing leaves your browser."
+  },
+  {
+    "n": 118,
+    "slug": "cuarentena",
+    "hook": "A bad version of a package is usually pulled within hours or days. Does your project wait before it takes a new one? Paste your config files into Cuarentena and see, in days, how long each tool waits: npm counts in days, pnpm in minutes, Bun in seconds, so a \"7\" copied from a guide can be a week or seven seconds. It also shows the switches that turn a protection off and gives the exact line for npm, pnpm, Yarn, Bun, uv, pip, Composer, Renovate and Dependabot. Nothing leaves your browser."
   }
 ]
