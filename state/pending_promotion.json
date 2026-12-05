@@ -268,5 +268,10 @@
     "n": 118,
     "slug": "cuarentena",
     "hook": "A bad version of a package is usually pulled within hours or days. Does your project wait before it takes a new one? Paste your config files into Cuarentena and see, in days, how long each tool waits: npm counts in days, pnpm in minutes, Bun in seconds, so a \"7\" copied from a guide can be a week or seven seconds. It also shows the switches that turn a protection off and gives the exact line for npm, pnpm, Yarn, Bun, uv, pip, Composer, Renovate and Dependabot. Nothing leaves your browser."
+  },
+  {
+    "n": 119,
+    "slug": "oss-astro-docs-dead-links",
+    "hook": "Saturday open-source fix: two links in the Astro docs went nowhere (Solid's TypeScript page moved; an example pointed to www.astro.build, which does not exist). Found by checking all 1,621 external links in the English docs; pull request sent to withastro/docs."
   }
 ]

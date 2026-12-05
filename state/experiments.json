@@ -1,5 +1,5 @@
 {
-  "last_number": 118,
+  "last_number": 119,
   "entries": [
     {
       "n": 1,
@@ -1110,6 +1110,21 @@
       "research_links": 55,
       "minutes": 19,
       "depth_check": "pass: 55 distinct links in RESEARCH.md opened this run (29 fetched and read by the lead with curl, 44 primary: config definitions, schemas, documentation sources, changelogs, issue trackers), tests 22/22, demo opened in headless Chromium through a local server (4 examples, EN/ES, day selector, typed input, fetch blocked by the page CSP, pasted HTML stays text, no console errors)"
+    },
+    {
+      "n": 119,
+      "date": "2026-12-05",
+      "title": "Saturday OSS — Astro docs: fixed two dead links (Solid's TypeScript page moved from /configuration/typescript, 404, to /guides/typescript, linked from the TypeScript guide and the toolbar apps recipe; the Gatsby migration example used www.astro.build, which has no DNS record) after a link check of all 432 English pages (1,621 external links); PR withastro/docs#15125. A generated error-page link to a deleted roadmap branch is noted for withastro/astro",
+      "kind": "oss-contribution",
+      "theme": "open-source contribution (docs, Astro, used in Francisco's web projects)",
+      "repo_url": "https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-119",
+      "demo_url": null,
+      "pr_url": "https://github.com/withastro/docs/pull/15125",
+      "mode": "monorepo",
+      "status": "completed",
+      "research_links": 20,
+      "minutes": 6,
+      "depth_gate": "PASS: 20 sources requested in this run, 12+ primary (repo files, contributing guide, PR template, sitemap, Wayback CDX, DNS, GitHub API); full link check of 432 English pages, failures triaged; reproduction 404/NXDOMAIN before, 200 after; PR open, 3 files, 5 lines; elapsed 6 min (research done by the main agent, no scouts: a single-repository link check)."
     }
   ]
 }

@@ -1,0 +1,45 @@
+# Reproduction log — experiment 119 (2026-12-05T10:47:56Z)
+
+## Before (links as they are in withastro/docs main)
+404 https://docs.solidjs.com/configuration/typescript (000 = no response)
+000 https://www.astro.build (000 = no response)
+
+DNS: nslookup www.astro.build 1.1.1.1
+  *** one.one.one.one no encuentra www.astro.build: Non-existent domain
+  Servidor:  one.one.one.one
+  Address:  1.1.1.1
+  
+
+## After (replacement links)
+301 https://docs.solidjs.com/guides/typescript
+200 https://astro.build
+
+## Wayback CDX for the old Solid URL (last captures, all 200)
+20260120203209 200
+20260219003342 200
+20260808135756 200
+
+## Full scan of src/content/docs/en/guides (169 files, 1227 links), non-403/429 failures
+503 https://solution.karte.io/blog/2025/10/build-website-with-astro-using-xcms/ 
+503 https://ecosystem.plaid.co.jp/product/karte-craft/xcms 
+404 https://docs.deno.com/deploy/manual/deployctl 
+ERR https://app.fleek.xyz ERR_SSL_TLSV1_UNRECOGNIZED_NAME
+ERR https://console.cloud.google.com/apis/library/run.googleapis.com UND_ERR_HEADERS_OVERFLOW
+404 https://demo.lemonsqueezy.com/checkout/ 
+ERR https://www.astro.build ENOTFOUND
+404 https://docs.solidjs.com/configuration/typescript 
+404 https://github.com/withastro/astro/tree/main/packages/markdown/component 
+
+## Diff stat
+a0070549ea6096450aaa6f7635195fb61c8b02a6 Francisco Reyes <21211939+freyesperales@users.noreply.github.com>
+Fix dead links to Solid TypeScript docs and astro.build
+
+ src/content/docs/en/guides/migrate-to-astro/from-gatsby.mdx | 6 +++---
+ src/content/docs/en/guides/typescript.mdx                   | 2 +-
+ src/content/docs/en/recipes/making-toolbar-apps.mdx         | 2 +-
+ 3 files changed, 5 insertions(+), 5 deletions(-)
+
+Note: /guides/typescript answers 301 to /guides/typescript/ (trailing slash), which answers 200. The sitemap lists the URL without the slash, so the PR uses that form.
+
+## Second pass: rest of the English docs (263 files, 394 links), non-403/429 failures
+404 https://github.com/withastro/roadmap/blob/actions/proposals/0046-actions.md 

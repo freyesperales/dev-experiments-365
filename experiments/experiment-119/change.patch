@@ -1,0 +1,57 @@
+diff --git a/src/content/docs/en/guides/migrate-to-astro/from-gatsby.mdx b/src/content/docs/en/guides/migrate-to-astro/from-gatsby.mdx
+index 171392d..394233d 100644
+--- a/src/content/docs/en/guides/migrate-to-astro/from-gatsby.mdx
++++ b/src/content/docs/en/guides/migrate-to-astro/from-gatsby.mdx
+@@ -452,7 +452,7 @@ This page layout shows one header when visiting the home page, and a different h
+       <footer>
+         © {new Date().getFullYear()}, Built with
+         {` `}
+-        <a href="https://www.astro.build">Astro</a>
++        <a href="https://astro.build">Astro</a>
+       </footer>
+     </div>
+     ```
+@@ -478,7 +478,7 @@ This page layout shows one header when visiting the home page, and a different h
+           <footer>
+             &#169; {new Date().getFullYear()}, Built with
+             {` `}
+-            <a href="https://www.astro.build">Astro</a>
++            <a href="https://astro.build">Astro</a>
+           </footer>
+         </div>
+       </body>
+@@ -528,7 +528,7 @@ This page layout shows one header when visiting the home page, and a different h
+           <footer>
+             &#169; {new Date().getFullYear()}, Built with
+             {` `}
+-            <a href="https://www.astro.build">Astro</a>
++            <a href="https://astro.build">Astro</a>
+           </footer>
+         </div>
+       </body>
+diff --git a/src/content/docs/en/guides/typescript.mdx b/src/content/docs/en/guides/typescript.mdx
+index 0bc90f4..faca72c 100644
+--- a/src/content/docs/en/guides/typescript.mdx
++++ b/src/content/docs/en/guides/typescript.mdx
+@@ -83,7 +83,7 @@ To check that the plugin is working, create a `.ts` file and import an Astro com
+ 
+ ### UI frameworks
+ 
+-If your project uses a [UI framework](/en/guides/framework-components/), additional settings depending on the framework might be needed. Please see your framework's TypeScript documentation for more information. ([Vue](https://vuejs.org/guide/typescript/overview.html#using-vue-with-typescript), [React](https://react-typescript-cheatsheet.netlify.app/docs/basic/setup), [Preact](https://preactjs.com/guide/v10/typescript), [Solid](https://docs.solidjs.com/configuration/typescript), [Svelte](https://svelte.dev/docs/svelte/typescript))
++If your project uses a [UI framework](/en/guides/framework-components/), additional settings depending on the framework might be needed. Please see your framework's TypeScript documentation for more information. ([Vue](https://vuejs.org/guide/typescript/overview.html#using-vue-with-typescript), [React](https://react-typescript-cheatsheet.netlify.app/docs/basic/setup), [Preact](https://preactjs.com/guide/v10/typescript), [Solid](https://docs.solidjs.com/guides/typescript), [Svelte](https://svelte.dev/docs/svelte/typescript))
+ 
+ ## Type imports
+ 
+diff --git a/src/content/docs/en/recipes/making-toolbar-apps.mdx b/src/content/docs/en/recipes/making-toolbar-apps.mdx
+index ca51d4a..e7c5244 100644
+--- a/src/content/docs/en/recipes/making-toolbar-apps.mdx
++++ b/src/content/docs/en/recipes/making-toolbar-apps.mdx
+@@ -271,7 +271,7 @@ The following steps will use TypeScript to do this, but any other tools that com
+       </Fragment>
+     </PackageManagerTabs>
+ 
+-2. Create a `tsconfig.json` file in the root of your toolbar app's folder with the appropriate settings to build and for the framework you're using ([React](https://react-typescript-cheatsheet.netlify.app/docs/basic/setup), [Preact](https://preactjs.com/guide/v10/typescript), [Solid](https://docs.solidjs.com/configuration/typescript)). For example, for Preact:
++2. Create a `tsconfig.json` file in the root of your toolbar app's folder with the appropriate settings to build and for the framework you're using ([React](https://react-typescript-cheatsheet.netlify.app/docs/basic/setup), [Preact](https://preactjs.com/guide/v10/typescript), [Solid](https://docs.solidjs.com/guides/typescript)). For example, for Preact:
+ 
+     ```json title="my-toolbar-app/tsconfig.json"
+     {
