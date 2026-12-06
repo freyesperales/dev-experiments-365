@@ -1,5 +1,5 @@
 {
-  "last_number": 119,
+  "last_number": 120,
   "entries": [
     {
       "n": 1,
@@ -1125,6 +1125,20 @@
       "research_links": 20,
       "minutes": 6,
       "depth_gate": "PASS: 20 sources requested in this run, 12+ primary (repo files, contributing guide, PR template, sitemap, Wayback CDX, DNS, GitHub API); full link check of 432 English pages, failures triaged; reproduction 404/NXDOMAIN before, 200 after; PR open, 3 files, 5 lines; elapsed 6 min (research done by the main agent, no scouts: a single-repository link check)."
+    },
+    {
+      "n": 120,
+      "date": "2026-12-06",
+      "title": "Derrame 1.1 — maintenance of experiment 104: the keys a small online shop actually has (WooCommerce ck_/cs_ from WooCommerce's source, Mercado Pago APP_USR with its 12-hour overlap after renewing, Stripe webhook secrets, Twilio SIDs and Auth Token, Brevo, Mailgun, Telegram bot tokens, Discord webhook URLs, OpenRouter, Cloudflare's 2026 cfk_/cfut_/cfat_/cfast_ tokens, Meta EAA tokens); Google keys now warn that a key able to call Gemini is a paid secret, and a key named for Gemini is high; Google service-account JSON recognised; provider hints from variable names for providers without a published format; Supabase legacy-key date corrected to early 2027; 41 tests (18 new); browser demo with two new samples",
+      "kind": "maintenance",
+      "theme": "secrets (leaked-key triage: small-shop and Latin American providers, Gemini billing on Google API keys), Sunday maintenance of experiment 104",
+      "repo_url": "https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-120",
+      "demo_url": "https://freyesperales.github.io/dev-experiments-365/experiments/experiment-120/",
+      "mode": "monorepo",
+      "status": "completed",
+      "research_links": 33,
+      "minutes": 12,
+      "depth_check": "pass (12 min, 33 links, 26 primary, 14 re-fetched by lead, 41/41 tests, demo checked in the built-in browser)"
     }
   ]
 }

@@ -273,5 +273,10 @@
     "n": 119,
     "slug": "oss-astro-docs-dead-links",
     "hook": "Saturday open-source fix: two links in the Astro docs went nowhere (Solid's TypeScript page moved; an example pointed to www.astro.build, which does not exist). Found by checking all 1,621 external links in the English docs; pull request sent to withastro/docs."
+  },
+  {
+    "n": 120,
+    "slug": "derrame-1-1",
+    "hook": "A leaked-key checker that knows a small shop's keys: WooCommerce, Mercado Pago, Twilio, Brevo, Telegram and more, and warns that a Google key able to call Gemini is a paid secret, not a public key. Paste the .env; nothing leaves your browser."
   }
 ]
