@@ -1,0 +1,1 @@
+{"name":"rebanada","version":"1.0.0","description":"Your DNS panel says the DKIM key is too long (maximum 255 characters)? Check the key, slice it the way DNS expects, and compare it with what DNS publishes. Zero dependencies.","bin":{"rebanada":"rebanada.js"},"scripts":{"test":"node --test test/*.test.js"},"license":"MIT","engines":{"node":">=18"}}

@@ -278,5 +278,10 @@
     "n": 120,
     "slug": "derrame-1-1",
     "hook": "A leaked-key checker that knows a small shop's keys: WooCommerce, Mercado Pago, Twilio, Brevo, Telegram and more, and warns that a Google key able to call Gemini is a paid secret, not a public key. Paste the .env; nothing leaves your browser."
+  },
+  {
+    "n": 121,
+    "slug": "rebanada",
+    "hook": "Your DNS panel says the DKIM key is too long? Paste it: Rebanada slices it into 255-character strings the way DNS expects, and tells you if what got published is cut, in the wrong order or full of quotes. Nothing leaves your browser but one DNS question."
   }
 ]

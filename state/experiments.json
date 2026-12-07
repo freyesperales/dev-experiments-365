@@ -1,5 +1,5 @@
 {
-  "last_number": 120,
+  "last_number": 121,
   "entries": [
     {
       "n": 1,
@@ -1139,6 +1139,20 @@
       "research_links": 33,
       "minutes": 12,
       "depth_check": "pass (12 min, 33 links, 26 primary, 14 re-fetched by lead, 41/41 tests, demo checked in the built-in browser)"
+    },
+    {
+      "n": 121,
+      "date": "2026-12-07",
+      "title": "Rebanada — your DNS panel says the DKIM key is too long (maximum 255 characters)? Paste the key from your email provider: it measures the key inside p= (RSA size from the DER, Ed25519, a key cut short), checks the record tags (RFC 6376/8301), slices it into 255-character strings in three formats (quoted strings in one box as Google documents, pieces in order, BIND), and compares with what DNS publishes over DNS-over-HTTPS: cut short, pieces in the wrong order, quotes stored as text, a damaged copy, another key, several records, the domain typed twice, a CNAME to the provider; with only selector and domain it checks the published key itself (English/Spanish); 17 tests",
+      "kind": "tool",
+      "theme": "email authentication (DKIM key records: the 255-character TXT string limit, splitting 2048-bit keys, truncated or reordered keys in DNS, key size per RFC 8301)",
+      "repo_url": "https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-121",
+      "demo_url": "https://freyesperales.github.io/dev-experiments-365/experiments/experiment-121/",
+      "mode": "monorepo",
+      "status": "completed",
+      "research_links": 28,
+      "minutes": 17,
+      "depth_check": "pass (17 min, 28 links, 9 primary re-fetched and read by the lead, 17/17 tests, demo checked headless with Playwright incl. a live DNS-over-HTTPS lookup)"
     }
   ]
 }
