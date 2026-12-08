@@ -1,0 +1,1 @@
+{"name":"carnada","version":"1.0.0","description":"Got an email that says it is from Shopify or a Shopify app such as Triple Whale? Paste it: sender, signature, links and lures. Runs offline. Zero dependencies.","bin":{"carnada":"carnada.js"},"scripts":{"test":"node --test test/*.test.js"},"license":"MIT","engines":{"node":">=18"}}

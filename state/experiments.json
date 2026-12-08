@@ -1,5 +1,5 @@
 {
-  "last_number": 121,
+  "last_number": 122,
   "entries": [
     {
       "n": 1,
@@ -1153,6 +1153,20 @@
       "research_links": 28,
       "minutes": 17,
       "depth_check": "pass (17 min, 28 links, 9 primary re-fetched and read by the lead, 17/17 tests, demo checked headless with Playwright incl. a live DNS-over-HTTPS lookup)"
+    },
+    {
+      "n": 122,
+      "date": "2026-12-08",
+      "title": "Carnada — got an email that says it is from Shopify or a Shopify app such as Triple Whale? Paste it (headers if possible): the sender against the four sending domains Shopify lists, free mailboxes and look-alike names (typos, punycode, a display name carrying another address), Reply-To elsewhere, the top Authentication-Results (an official From whose DMARC fails is a forgery), the shopifyemail.com store relay and the fake-order phone-number trick in real Shopify notifications, every link classified (Shopify and shopifysvc.com, myshopify.com stores, look-alikes, bare IPs, open hosting such as Amazon S3, shorteners, link text hiding another address), lures in English and Spanish (codes, passwords, payouts, collaborator code, suspension plus chargeback, deadlines, Dear store owner, free-mail contacts, phone numbers), Triple Whale mail outside triplewhale.com after its December 2026 CRM breach, and Shopify's new app-activity notices explained; MIME decoding (quoted-printable, base64, encoded words); browser demo with no network access + zero-dep Node CLI; English/Spanish",
+      "kind": "tool",
+      "theme": "CMS and e-commerce: Shopify (ISO week 50, even) — phishing aimed at merchants: official sending domains, signature, links and lures; Triple Whale CRM breach phishing; Shopify app-activity notices of 3 December 2026",
+      "repo_url": "https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-122",
+      "demo_url": "https://freyesperales.github.io/dev-experiments-365/experiments/experiment-122/",
+      "mode": "monorepo",
+      "status": "completed",
+      "research_links": 22,
+      "minutes": 13,
+      "depth_check": "pass (13 min, 22 links, 12 fetched and read by the lead incl. 7 primary, 21/21 tests; demo checked after publishing, see commit history)"
     }
   ]
 }

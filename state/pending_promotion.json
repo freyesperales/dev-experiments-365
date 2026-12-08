@@ -283,5 +283,10 @@
     "n": 121,
     "slug": "rebanada",
     "hook": "Your DNS panel says the DKIM key is too long? Paste it: Rebanada slices it into 255-character strings the way DNS expects, and tells you if what got published is cut, in the wrong order or full of quotes. Nothing leaves your browser but one DNS question."
+  },
+  {
+    "n": 122,
+    "slug": "carnada",
+    "hook": "Got an email that says it is from Shopify, or from Triple Whale after its breach? Paste it: Carnada checks the real sender, the signature, every link and the lures, and tells you what to do. Nothing leaves your browser."
   }
 ]
