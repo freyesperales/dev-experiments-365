@@ -288,5 +288,10 @@
     "n": 122,
     "slug": "carnada",
     "hook": "Got an email that says it is from Shopify, or from Triple Whale after its breach? Paste it: Carnada checks the real sender, the signature, every link and the lures, and tells you what to do. Nothing leaves your browser."
+  },
+  {
+    "n": 123,
+    "slug": "huerfano",
+    "hook": "Closed a Heroku app, an S3 bucket or an old Shopify store but left its DNS record? Paste your DNS zone: Huérfano shows which subdomains a stranger could claim and checks in DNS which ones are already orphaned. Your records never leave your browser."
   }
 ]

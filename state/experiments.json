@@ -1,5 +1,5 @@
 {
-  "last_number": 122,
+  "last_number": 123,
   "entries": [
     {
       "n": 1,
@@ -1167,6 +1167,20 @@
       "research_links": 22,
       "minutes": 13,
       "depth_check": "pass (13 min, 22 links, 12 fetched and read by the lead incl. 7 primary, 21/21 tests; demo checked after publishing, see commit history)"
+    },
+    {
+      "n": 123,
+      "date": "2026-12-09",
+      "title": "Huérfano — find the DNS records you forgot: paste a DNS zone (BIND export from Cloudflare or cPanel, dig output, panel rows, or a list of subdomains) and get every record that hands part of the domain to an outside service someone else could claim: CNAME/ALIAS to 35 takeover-prone services (Heroku, Azure, S3, Elastic Beanstalk, GitHub Pages, Shopify, Netlify, Vercel, Fastly, Ghost, Help Scout…) with provider protections (Azure asuid, GitHub domain verification) and the page text that means orphaned, wildcards to outside services, NS delegations of subdomains, MX and SPF includes outside the domain, private IPs in public DNS; optional DNS-over-HTTPS check (Cloudflare, then Google) that proves dangling records only where DNS can (deleted Azure/Beanstalk/Discourse names, unregistered domains behind CNAME, MX or SPF, delegations answering SERVFAIL/REFUSED) and never visits the sites; browser demo whose CSP allows only the two resolvers + zero-dep Node CLI; English/Spanish",
+      "kind": "tool",
+      "theme": "web hygiene (forgotten DNS records and subdomain takeover: dangling CNAME, NS delegation, MX, SPF include of unregistered domains, wildcards)",
+      "repo_url": "https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-123",
+      "demo_url": "https://freyesperales.github.io/dev-experiments-365/experiments/experiment-123/",
+      "mode": "monorepo",
+      "status": "completed",
+      "research_links": 23,
+      "minutes": 13,
+      "depth_check": "pass (13 min, 23 links, 11 fetched and read by the lead incl. 8 primary, 26/26 tests, demo checked headless in Chromium incl. live DoH)"
     }
   ]
 }

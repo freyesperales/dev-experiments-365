@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- This page can reach only two DNS-over-HTTPS resolvers, and only when you press "Check in DNS". Your pasted records never leave it. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data:; connect-src https://cloudflare-dns.com https://dns.google; base-uri 'none'; form-action 'none';">
+<meta name="referrer" content="no-referrer">
+<title>Huérfano — find the DNS records you forgot (subdomain takeover check)</title>
+<meta name="description" content="Paste your DNS zone: Huérfano lists the subdomains, delegations, mail servers and SPF includes that point at outside services someone else could claim, and checks in DNS which ones are already orphaned. Free, no account, runs in your browser.">
+<style>
+  :root { --bg:#f4f2ec; --card:#fdfcf8; --ink:#1d1b16; --soft:#5d584c; --line:#d8d3c6; --accent:#1f5f5b; --fix:#b42318; --fix-bg:#fdecea; --check:#955607; --check-bg:#fdf3dc; --ok:#2f6b1d; --ok-bg:#eaf5e3; --info:#475467; --info-bg:#eceff2; --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#151411; --card:#1d1b18; --ink:#ece8de; --soft:#aaa393; --line:#36322b; --accent:#7fd1c7; --fix:#ff8a80; --fix-bg:#3b1512; --check:#f5c462; --check-bg:#3a2a0c; --ok:#a8d98a; --ok-bg:#1c2b14; --info:#b8c0cc; --info-bg:#242a30; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: 28px 16px 56px; }
+  header { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; letter-spacing: -0.02em; color: var(--accent); }
+  .hook { margin: 0 0 18px; color: var(--soft); max-width: 70ch; }
+  h2 { font-size: 1.15rem; margin: 28px 0 10px; }
+  button { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  @media (prefers-color-scheme: dark) { button.primary { color: #23140a; } }
+  .lang { display:flex; gap:6px; flex:none; }
+  label.title { font-weight: 600; display:block; margin-bottom: 4px; }
+  textarea { width: 100%; min-height: 220px; font: 13px/1.45 var(--mono); color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; resize: vertical; }
+  textarea.over { border-color: var(--accent); border-style: dashed; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin: 10px 0; }
+  .row small, .private, .hint { color: var(--soft); font-size: .9rem; }
+  #msg { color: var(--fix); font-weight: 600; }
+  details.how { margin: 6px 0 12px; color: var(--soft); font-size: .93rem; }
+  details.how summary { cursor: pointer; color: var(--ink); }
+  details.how ul { margin: 6px 0 0; padding-left: 20px; }
+  .verdict { margin-top: 18px; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); }
+  .verdict strong { font-size: 1.3rem; display:block; }
+  .verdict p { margin: 4px 0 0; }
+  .verdict.fix { border-color: var(--fix); background: var(--fix-bg); } .verdict.fix strong { color: var(--fix); }
+  .verdict.check { border-color: var(--check); background: var(--check-bg); } .verdict.check strong { color: var(--check); }
+  .verdict.ok { border-color: var(--ok); background: var(--ok-bg); } .verdict.ok strong { color: var(--ok); }
+  #meta { margin-top: 10px; font-size: .93rem; } #meta .k { color: var(--soft); }
+  code, .mono { font-family: var(--mono); font-size: .9em; overflow-wrap: anywhere; }
+  .group { border: 1px solid var(--line); border-left-width: 5px; border-radius: 10px; background: var(--card); padding: 12px 14px; margin: 10px 0; }
+  .group.fix { border-left-color: var(--fix); } .group.check { border-left-color: var(--check); } .group.ok { border-left-color: var(--ok); } .group.info { border-left-color: var(--info); }
+  .top { display:flex; flex-wrap:wrap; gap: 6px 10px; align-items: baseline; }
+  .chip { font-size: .72rem; font-weight: 700; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; flex: none; }
+  .chip.fix { color: var(--fix); background: var(--fix-bg); } .chip.check { color: var(--check); background: var(--check-bg); } .chip.ok { color: var(--ok); background: var(--ok-bg); } .chip.info { color: var(--info); background: var(--info-bg); }
+  .title2 { font-weight: 600; overflow-wrap: anywhere; }
+  .group p { margin: 6px 0 0; overflow-wrap: anywhere; }
+  .group p.fixline { padding-left: 10px; border-left: 2px solid var(--line); font-weight: 500; }
+  ol#steps { padding-left: 22px; } ol#steps li { margin: 4px 0; }
+  .link { display:flex; flex-wrap:wrap; gap: 4px 10px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .link .lbl { color: var(--soft); font-size: .88rem; overflow-wrap: anywhere; }
+  footer { margin-top: 40px; color: var(--soft); font-size: .88rem; border-top: 1px solid var(--line); padding-top: 14px; }
+  a { color: var(--accent); overflow-wrap: anywhere; }
+  .group p.extra { color: var(--soft); font-size: .93rem; }
+  details.fine { margin-top: 12px; } details.fine summary { cursor: pointer; color: var(--soft); }
+  #vdetail { white-space: pre-line; }
+  input[type=text] { font: 14px var(--mono); color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; min-width: 220px; }
+  button:disabled { opacity: .6; cursor: progress; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Huérfano</h1>
+      <p class="hook" data-t="hook">Find the DNS records you forgot.</p>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="btn-en" aria-pressed="true">EN</button>
+      <button type="button" id="btn-es" aria-pressed="false">ES</button>
+    </div>
+  </header>
+
+  <label for="zone" class="title" data-t="label">Your DNS records</label>
+  <details class="how">
+    <summary data-t="how">Where do I get them?</summary>
+    <ul>
+      <li data-t="how1"></li>
+      <li data-t="how2"></li>
+      <li data-t="how3"></li>
+      <li data-t="how4"></li>
+    </ul>
+  </details>
+  <textarea id="zone" spellcheck="false" autocomplete="off" placeholder="$ORIGIN example.com.&#10;blog  3600  IN  CNAME  something.herokuapp.com.&#10;…"></textarea>
+  <div class="row">
+    <label for="domain"><small data-t="domainLabel">Your domain (optional)</small></label>
+    <input type="text" id="domain" placeholder="example.com" spellcheck="false" autocomplete="off">
+  </div>
+  <div class="row">
+    <button type="button" class="primary" id="go" data-t="go">Check these records</button>
+    <button type="button" id="live" data-t="live">Check in DNS</button>
+    <button type="button" id="clear" data-t="clear">Clear</button>
+    <small data-t="drop">or drop the exported file here</small>
+    <span id="msg" role="status"></span>
+  </div>
+  <div class="row">
+    <small data-t="try">Try an example:</small>
+    <button type="button" data-demo="cloudflare" data-t="d1">Cloudflare export</button>
+    <button type="button" data-demo="cpanel" data-t="d2">cPanel zone</button>
+    <button type="button" data-demo="panel" data-t="d3">Panel rows</button>
+    <button type="button" data-demo="list" data-t="d4">Subdomain list</button>
+    <button type="button" data-demo="clean" data-t="d5">Clean zone</button>
+  </div>
+  <p class="private" data-t="private"></p>
+
+  <section id="out" hidden aria-live="polite">
+    <div id="verdict" class="verdict"><strong id="vtext"></strong><p id="vdetail"></p></div>
+    <h2 data-t="found">What we found</h2>
+    <div id="findings"></div>
+    <section id="stepwrap">
+      <h2 data-t="steps">What to do</h2>
+      <ol id="steps"></ol>
+    </section>
+  </section>
+
+  <footer>
+    <p data-t="foot1"></p>
+    <p>Daily Security Lab · Experiment 123 of <a href="https://github.com/freyesperales/dev-experiments-365">dev-experiments-365</a> — built by an AI agent directed by Francisco Reyes (farp.dev) · <a href="https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-123">code (MIT)</a></p>
+  </footer>
+</main>
+<script src="huerfano.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
