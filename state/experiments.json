@@ -1,5 +1,5 @@
 {
-  "last_number": 123,
+  "last_number": 124,
   "entries": [
     {
       "n": 1,
@@ -1181,6 +1181,20 @@
       "research_links": 23,
       "minutes": 13,
       "depth_check": "pass (13 min, 23 links, 11 fetched and read by the lead incl. 8 primary, 26/26 tests, demo checked headless in Chromium incl. live DoH)"
+    },
+    {
+      "n": 124,
+      "date": "2026-12-10",
+      "title": "Vencido — what does your AI assistant actually start? Paste its MCP configuration (Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Codex config.toml or plain launch commands): per server, the package it downloads and runs; the 12 reference servers npm marks deprecated (server-github, -postgres, -slack and others, 17.3 million downloads since July 2025 per Glow Labs' MCPhantom) with a maintained replacement, archived Python servers, @stripe/mcp, mcp-remote below 0.1.16 (CVE-2025-6514); no version, @latest, ranges and moving tags vs exact pins ('pinned is not frozen', Corelight via CSA); Git or URL sources; containers by tag/digest, --privileged and home-folder mounts; remote servers over plain http; keys in the file named, never shown; optional online check against npm, PyPI and OSV with package names and versions only (deprecation notices, yanked releases, names and versions that do not exist, stale and brand-new packages, known vulnerabilities in the version that would run); English/Spanish; browser demo whose CSP allows only the three registries + zero-dep Node CLI",
+      "kind": "tool",
+      "theme": "AI agents (MCP client configuration supply chain: archived and deprecated reference servers installed from training data, unpinned npx/uvx launches and dependency drift, made-up package names, known-vulnerable versions)",
+      "repo_url": "https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-124",
+      "demo_url": "https://freyesperales.github.io/dev-experiments-365/experiments/experiment-124/",
+      "mode": "monorepo",
+      "status": "completed",
+      "research_links": 23,
+      "minutes": 15,
+      "depth_check": "pass (15 min, 23 links, 15 fetched and read by the lead incl. 13 primary, live npm/PyPI/OSV queries, 20/20 tests, demo checked headless in Edge incl. live registry check)"
     }
   ]
 }

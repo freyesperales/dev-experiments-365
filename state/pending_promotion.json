@@ -293,5 +293,10 @@
     "n": 123,
     "slug": "huerfano",
     "hook": "Closed a Heroku app, an S3 bucket or an old Shopify store but left its DNS record? Paste your DNS zone: Huérfano shows which subdomains a stranger could claim and checks in DNS which ones are already orphaned. Your records never leave your browser."
+  },
+  {
+    "n": 124,
+    "slug": "vencido",
+    "hook": "Your AI assistant set up \"a GitHub MCP\" for you? It may be an archived server nobody fixes any more. Paste your MCP config: Vencido says which servers are archived, deprecated, vulnerable, made up or unpinned. Your file never leaves your browser."
   }
 ]
