@@ -298,5 +298,10 @@
     "n": 124,
     "slug": "vencido",
     "hook": "Your AI assistant set up \"a GitHub MCP\" for you? It may be an archived server nobody fixes any more. Paste your MCP config: Vencido says which servers are archived, deprecated, vulnerable, made up or unpinned. Your file never leaves your browser."
+  },
+  {
+    "n": 125,
+    "slug": "rastro",
+    "hook": "You deleted the .env from your repo, so it is gone? Git kept every earlier version. Paste your git log: Rastro shows which keys and files are still readable in history, since when, and what to do in order. Nothing leaves your browser."
   }
 ]

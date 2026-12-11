@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- This page makes no network request: connect-src 'none'. Your history is read in the browser and never sent. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none';">
+<meta name="referrer" content="no-referrer">
+<title>Rastro — you deleted the key from the repo. Is it gone?</title>
+<meta name="description" content="Paste the output of git log --all -p: Rastro says which keys and sensitive files are still readable in your git history, since when, and what to do in order. Nothing leaves your browser.">
+<style>
+  :root { --bg:#f2f0ea; --card:#fdfcf8; --ink:#1b1a17; --soft:#5b5649; --line:#d6d0c2; --accent:#5a3d8a; --fix:#b42318; --fix-bg:#fdecea; --check:#955607; --check-bg:#fdf3dc; --ok:#2f6b1d; --ok-bg:#eaf5e3; --info:#475467; --info-bg:#eceff2; --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141317; --card:#1c1b20; --ink:#ebe8f0; --soft:#a8a2b3; --line:#35323c; --accent:#c4a8f0; --fix:#ff8a80; --fix-bg:#3b1512; --check:#f5c462; --check-bg:#3a2a0c; --ok:#a8d98a; --ok-bg:#1c2b14; --info:#b8c0cc; --info-bg:#242a30; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: 28px 16px 56px; }
+  header { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; letter-spacing: -0.02em; color: var(--accent); }
+  .hook { margin: 0 0 18px; color: var(--soft); max-width: 70ch; }
+  h2 { font-size: 1.15rem; margin: 28px 0 10px; }
+  button, select { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+  button:hover, select:hover { border-color: var(--accent); }
+  button:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  @media (prefers-color-scheme: dark) { button.primary { color: #1d1230; } }
+  .lang { display:flex; gap:6px; flex:none; }
+  label.title { font-weight: 600; display:block; margin-bottom: 4px; }
+  textarea { width: 100%; min-height: 220px; font: 13px/1.45 var(--mono); color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; resize: vertical; }
+  textarea.over { border-color: var(--accent); border-style: dashed; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin: 10px 0; }
+  .row small, .private, .hint { color: var(--soft); font-size: .9rem; }
+  #msg { color: var(--fix); font-weight: 600; }
+  details.how { margin: 6px 0 12px; color: var(--soft); font-size: .93rem; }
+  details.how summary { cursor: pointer; color: var(--ink); }
+  details.how ul { margin: 6px 0 0; padding-left: 20px; }
+  code, .mono { font-family: var(--mono); font-size: .9em; overflow-wrap: anywhere; }
+  .verdict { margin-top: 18px; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); }
+  .verdict strong { font-size: 1.3rem; display:block; }
+  .verdict p { margin: 4px 0 0; }
+  .verdict.fix { border-color: var(--fix); background: var(--fix-bg); } .verdict.fix strong { color: var(--fix); }
+  .verdict.check { border-color: var(--check); background: var(--check-bg); } .verdict.check strong { color: var(--check); }
+  .verdict.ok { border-color: var(--ok); background: var(--ok-bg); } .verdict.ok strong { color: var(--ok); }
+  #meta { margin-top: 8px; font-size: .93rem; color: var(--soft); }
+  .item { border: 1px solid var(--line); border-left-width: 5px; border-radius: 10px; background: var(--card); padding: 12px 14px; margin: 8px 0; }
+  .item.fix { border-left-color: var(--fix); } .item.check { border-left-color: var(--check); } .item.low, .item.info { border-left-color: var(--info); }
+  .top { display:flex; flex-wrap:wrap; gap: 6px 10px; align-items: baseline; }
+  .chip { font-size: .72rem; font-weight: 700; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; flex: none; }
+  .chip.fix { color: var(--fix); background: var(--fix-bg); } .chip.check { color: var(--check); background: var(--check-bg); } .chip.low, .chip.info { color: var(--info); background: var(--info-bg); }
+  .chip.state { color: var(--ink); background: transparent; border: 1px solid var(--line); }
+  .title2 { font-weight: 600; overflow-wrap: anywhere; }
+  .item p { margin: 6px 0 0; overflow-wrap: anywhere; }
+  pre#plan { white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.5 var(--mono); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+  footer { margin-top: 40px; color: var(--soft); font-size: .88rem; border-top: 1px solid var(--line); padding-top: 14px; }
+  a { color: var(--accent); overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Rastro</h1>
+      <p class="hook" data-t="hook">You deleted the .env or the key from your repository. Git kept every earlier version. Paste your history: Rastro says which keys and sensitive files are still readable in it, since when, and what to do in order.</p>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="btn-en" aria-pressed="true">EN</button>
+      <button type="button" id="btn-es" aria-pressed="false">ES</button>
+    </div>
+  </header>
+
+  <label for="log" class="title" data-t="label">Your git history, with changes</label>
+  <details class="how">
+    <summary data-t="how">How do I get it?</summary>
+    <ul>
+      <li data-t="how1">In the project folder: git log --all -p --no-color > history.txt, then drop history.txt here.</li>
+      <li data-t="how2">Only one file: git log --all -p --no-color -- .env (any path works).</li>
+      <li data-t="how3">Windows PowerShell: git log --all -p --no-color | Out-File -Encoding utf8 history.txt</li>
+      <li data-t="how4">From the terminal instead of the browser: node rastro.js --repo . (it runs the same command and reads it locally).</li>
+    </ul>
+  </details>
+  <textarea id="log" spellcheck="false" autocomplete="off" placeholder="commit 1e3f5a7b…&#10;Author: …&#10;Date:   …&#10;&#10;diff --git a/.env b/.env&#10;new file mode 100644&#10;+STRIPE_SECRET_KEY=…"></textarea>
+  <div class="row">
+    <label for="vis" data-t="vis">The repository is</label>
+    <select id="vis">
+      <option value="unknown" data-t="v0">not sure</option>
+      <option value="public" data-t="v1">public</option>
+      <option value="was-public" data-t="v2">private now, public before</option>
+      <option value="private" data-t="v3">private, always</option>
+    </select>
+  </div>
+  <div class="row">
+    <button type="button" class="primary" id="go" data-t="go">Check this history</button>
+    <button type="button" id="clear" data-t="clear">Clear</button>
+    <small data-t="drop">or drop the file here</small>
+    <span id="msg" role="status"></span>
+  </div>
+  <div class="row">
+    <small data-t="try">Try an example:</small>
+    <button type="button" data-demo="shop" data-t="d1">A shop that deleted its .env</button>
+    <button type="button" data-demo="wordpress" data-t="d2">wp-config.php in a theme repo</button>
+    <button type="button" data-demo="clean" data-t="d3">Done right</button>
+  </div>
+  <p class="private" data-t="private">Your history never leaves your browser: this page cannot open any network connection (its own security policy forbids it). Key values are masked everywhere. The examples use fake keys.</p>
+
+  <section id="out" hidden aria-live="polite">
+    <div id="verdict" class="verdict"><strong id="vtext"></strong><p id="vdetail"></p><div id="meta"></div></div>
+    <h2 id="h-secrets" data-t="secrets">Keys found</h2>
+    <div id="secrets"></div>
+    <h2 id="h-files" data-t="files">Sensitive files</h2>
+    <div id="files"></div>
+    <h2 id="h-plan" data-t="plan">What to do</h2>
+    <pre id="plan"></pre>
+    <p class="hint" id="limits"></p>
+  </section>
+
+  <footer>
+    <p data-t="foot1">Reads git log -p output (default, --decorate, --date=iso or short, --oneline, --reverse) and plain diffs. Keys are recognised by Derrame 1.1 (experiment 120): about 30 providers by format, plus passwords and secrets by variable name in configuration files. Files are flagged by name: .env, wp-config.php, private keys, cloud credentials, token files, database dumps and customer exports. The plan follows GitHub's "Removing sensitive data from a repository" and git-filter-repo's sensitive data removal mode.</p>
+    <p>Daily Security Lab · Experiment 125 of <a href="https://github.com/freyesperales/dev-experiments-365">dev-experiments-365</a> — built by an AI agent directed by Francisco Reyes (farp.dev) · <a href="https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-125">code (MIT)</a></p>
+  </footer>
+</main>
+<script src="../experiment-120/derrame.js"></script>
+<script src="rastro.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

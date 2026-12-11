@@ -1,5 +1,5 @@
 {
-  "last_number": 124,
+  "last_number": 125,
   "entries": [
     {
       "n": 1,
@@ -1195,6 +1195,20 @@
       "research_links": 23,
       "minutes": 15,
       "depth_check": "pass (15 min, 23 links, 15 fetched and read by the lead incl. 13 primary, live npm/PyPI/OSV queries, 20/20 tests, demo checked headless in Edge incl. live registry check)"
+    },
+    {
+      "n": 125,
+      "date": "2026-12-11",
+      "title": "Rastro — you deleted the key from the repo; is it gone? Paste or drop the output of git log --all -p (or run --repo locally): every key (recognised by Derrame 1.1 from experiment 120) and every sensitive file by name (.env, wp-config.php, private keys, cloud credentials, token files, database dumps, customer exports) still readable in history; per item, still in the current files or only in history, the commit and date it first appeared and the commit that removed it, renames followed; exposure window by repository visibility; the plan in GitHub's order (rotate at each provider with its own steps, check activity since the first commit, take it out of the current files, git-filter-repo --sensitive-data-removal for the exact paths found, required when there is data you cannot rotate, then clones, forks, GitHub Support with the first changed commits, prevention); names in source code count only for plain string literals; test and fixture folders marked LOW; English/Spanish; browser demo with connect-src 'none' + zero-dep Node CLI",
+      "kind": "tool",
+      "theme": "secrets in repos and supply chain (secrets that survive in git history after deletion: exposure window, rotation first, purge with git-filter-repo sensitive data removal, other copies) + weekly report 2026-W50",
+      "repo_url": "https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-125",
+      "demo_url": "https://freyesperales.github.io/dev-experiments-365/experiments/experiment-125/",
+      "mode": "monorepo",
+      "status": "completed",
+      "research_links": 26,
+      "minutes": 16,
+      "depth_check": "pass (16 min, 26 links: 6 primary fetched and read by the lead today, 20 from three parallel scouts; 19/19 tests; demo checked headless in Chromium: 3 samples, EN/ES, 0 console errors, 0 failed requests; smoke run on this repository: 130 commits, 73,730 changed lines)"
     }
   ]
 }
