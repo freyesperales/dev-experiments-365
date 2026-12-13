@@ -1,0 +1,22 @@
+{
+  "params.example.com": {
+    "A": ["192.0.2.40"],
+    "CAA": [
+      "0 issue \"letsencrypt.org; accounturi=https://acme-staging-v02.api.letsencrypt.org/acme/acct/987654\"",
+      "0 issue \"pki.goog; accounturi=https://acme-v02.api.letsencrypt.org/acme/acct/111\"",
+      "0 issue \"sectigo.com; accounturi=https://acme.sectigo.com/v2/account/abc123\"",
+      "0 issuewild \"letsencrypt.org; validationmethods=dns-persist-01\"",
+      "0 iodef \"mailto:security@params.example.com\""
+    ]
+  },
+  "dup.example.com": {
+    "A": ["192.0.2.41"],
+    "CAA": [
+      "0 issue \"letsencrypt.org; accounturi=https://acme-v02.api.letsencrypt.org/acme/acct/1; accounturi=https://acme-v02.api.letsencrypt.org/acme/acct/2\"",
+      "0 issue \"ssl.com; validationmethods=\"",
+      "0 issue \"buypass.com; validationmethods=http-01, dns-01\"",
+      "0 issue \"actalis.it; accounturi=account-42\"",
+      "0 iodef \"mailto:security@dup.example.com\""
+    ]
+  }
+}

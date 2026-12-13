@@ -1,0 +1,4 @@
+[
+  {"issuer_ca_id":295814,"issuer_name":"C=US, O=Let's Encrypt, CN=R13","common_name":"params.example.com","name_value":"params.example.com","id":4001,"not_before":"2026-10-20T08:00:00","not_after":"2027-01-18T08:00:00","serial_number":"07dd01"},
+  {"issuer_ca_id":295814,"issuer_name":"C=US, O=Let's Encrypt, CN=R13","common_name":"*.params.example.com","name_value":"*.params.example.com","id":4002,"not_before":"2026-10-20T08:00:00","not_after":"2027-01-18T08:00:00","serial_number":"07dd02"}
+]

@@ -303,5 +303,10 @@
     "n": 125,
     "slug": "rastro",
     "hook": "You deleted the .env from your repo, so it is gone? Git kept every earlier version. Paste your git log: Rastro shows which keys and files are still readable in history, since when, and what to do in order. Nothing leaves your browser."
+  },
+  {
+    "n": 126,
+    "slug": "candado-1.1",
+    "hook": "Your certificate lasts 6 days and your monitor screams every week? Or you pinned your CAA to one account? Candado 1.1 judges short-lived certificates in hours and finds the CAA settings that will start blocking renewals on 15 March 2027. Runs in your browser."
   }
 ]

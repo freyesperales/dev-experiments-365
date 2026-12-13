@@ -1,0 +1,6 @@
+{
+  "short.example.net": {
+    "A": ["192.0.2.30"],
+    "CAA": ["0 issue \"letsencrypt.org; accounturi=https://acme-v02.api.letsencrypt.org/acme/acct/1234567890; validationmethods=http-01,dns-persist-01\"", "0 iodef \"mailto:security@short.example.net\""]
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "last_number": 125,
+  "last_number": 126,
   "entries": [
     {
       "n": 1,
@@ -1209,6 +1209,20 @@
       "research_links": 26,
       "minutes": 16,
       "depth_check": "pass (16 min, 26 links: 6 primary fetched and read by the lead today, 20 from three parallel scouts; 19/19 tests; demo checked headless in Chromium: 3 samples, EN/ES, 0 console errors, 0 failed requests; smoke run on this repository: 130 commits, 73,730 changed lines)"
+    },
+    {
+      "n": 126,
+      "date": "2026-12-13",
+      "title": "Candado 1.1 — maintenance of experiment 102: 6-day (160-hour) certificates are no longer flagged as expiring the day they are issued (thresholds follow each certificate's lifetime, report in hours, Let's Encrypt profile named, no calendar reminder under 10 days); CAA accounturi and validationmethods (RFC 8657) checked, including the records CAs may ignore today but must honour from 2027-03-15 (ballot SC098): staging, foreign, repeated or malformed accounts, a pin bypassed by a plain record (Cloudflare Universal SSL), empty or Let's-Encrypt-unknown method lists (English/Spanish); 24 tests",
+      "kind": "maintenance",
+      "theme": "web hygiene (certificate renewal and CAA: short-lived certificates, RFC 8657 parameters mandatory from 2027-03-15), Sunday maintenance of experiment 102",
+      "repo_url": "https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-126",
+      "demo_url": "https://freyesperales.github.io/dev-experiments-365/experiments/experiment-126/",
+      "mode": "monorepo",
+      "status": "completed",
+      "research_links": 26,
+      "minutes": 13,
+      "depth_check": "pass (13 min, 26 links: 11 fetched and read by the lead agent, 13 primary; 24/24 tests; demo checked locally with fixtures in place of DNS and crt.sh)"
     }
   ]
 }
