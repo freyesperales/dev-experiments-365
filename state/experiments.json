@@ -1,5 +1,5 @@
 {
-  "last_number": 126,
+  "last_number": 127,
   "entries": [
     {
       "n": 1,
@@ -1223,6 +1223,20 @@
       "research_links": 26,
       "minutes": 13,
       "depth_check": "pass (13 min, 26 links: 11 fetched and read by the lead agent, 13 primary; 24/24 tests; demo checked locally with fixtures in place of DNS and crt.sh)"
+    },
+    {
+      "n": 127,
+      "date": "2026-12-14",
+      "title": "Membrete — will Gmail show your logo? Drop a BIMI logo (SVG) or the VMC/CMC certificate (PEM), or type your domain: every element and attribute checked against the official SVG Tiny PS schema (tables generated from the BIMI Group RNC, draft-svg-tiny-ps-abrotman-13) plus Gmail's rules (96 px absolute, square, 32 KB, no text, solid background, two colors); a repair that only changes what cannot alter the drawing (Illustrator x/y and baseProfile, title, desc, size, CSS classes and style into attributes, editor data, DOCTYPE); the logo read out of the certificate with dates, order and a pasted private key; BIMI record (draft -15) and DMARC conditions (p, sp, pct, RFC 9989 t=y) over DNS-over-HTTPS (English/Spanish); 28 tests",
+      "kind": "tool",
+      "theme": "email authentication (BIMI: SVG Tiny PS logo, VMC/CMC certificate file, BIMI record and the DMARC enforcement it requires; Google's BIMI pages rewritten 2026-12-10)",
+      "repo_url": "https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-127",
+      "demo_url": "https://freyesperales.github.io/dev-experiments-365/experiments/experiment-127/",
+      "mode": "monorepo",
+      "status": "completed",
+      "research_links": 27,
+      "minutes": 22,
+      "depth_check": "pass (22 min, 27 links: 10 fetched and read by the lead agent, 15 primary; 28/28 tests; demo checked headless in Playwright: verdicts EN/ES, repair, preview, PEM drop, no console errors after fix)"
     }
   ]
 }

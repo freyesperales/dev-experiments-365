@@ -1,0 +1,1 @@
+{"name":"membrete","version":"1.0.0","description":"Will Gmail show your logo? Check a BIMI logo (SVG Tiny PS), the VMC/CMC certificate and the BIMI/DMARC records; repair the usual export problems. Zero dependencies.","bin":{"membrete":"membrete.js"},"scripts":{"test":"node --test test/*.test.js"},"license":"MIT","engines":{"node":">=18"}}

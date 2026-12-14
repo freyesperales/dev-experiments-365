@@ -308,5 +308,10 @@
     "n": 126,
     "slug": "candado-1.1",
     "hook": "Your certificate lasts 6 days and your monitor screams every week? Or you pinned your CAA to one account? Candado 1.1 judges short-lived certificates in hours and finds the CAA settings that will start blocking renewals on 15 March 2027. Runs in your browser."
+  },
+  {
+    "n": 127,
+    "slug": "membrete",
+    "hook": "Want your logo next to your emails in Gmail? The SVG must follow a strict profile that Illustrator does not export, and Google's own example gets it wrong. Drop your logo or certificate: Membrete checks it, repairs it and reads your BIMI and DMARC records. Runs in your browser."
   }
 ]
