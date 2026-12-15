@@ -313,5 +313,10 @@
     "n": 127,
     "slug": "membrete",
     "hook": "Want your logo next to your emails in Gmail? The SVG must follow a strict profile that Illustrator does not export, and Google's own example gets it wrong. Drop your logo or certificate: Membrete checks it, repairs it and reads your BIMI and DMARC records. Runs in your browser."
+  },
+  {
+    "n": 128,
+    "slug": "pregonero",
+    "hook": "Some WordPress plugins show messages from their vendor's server inside your dashboard. In December two of those feeds were poisoned (Kubio, Popup Maker): opening wp-admin was enough. Paste your plugin list and options table: Pregonero says if you are exposed, if it already happened, and how to fix it without opening the dashboard. Runs in your browser."
   }
 ]

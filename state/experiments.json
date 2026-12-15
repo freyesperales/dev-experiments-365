@@ -1,5 +1,5 @@
 {
-  "last_number": 127,
+  "last_number": 128,
   "entries": [
     {
       "n": 1,
@@ -1237,6 +1237,20 @@
       "research_links": 27,
       "minutes": 22,
       "depth_check": "pass (22 min, 27 links: 10 fetched and read by the lead agent, 15 primary; 28/28 tests; demo checked headless in Playwright: verdicts EN/ES, repair, preview, PEM drop, no console errors after fix)"
+    },
+    {
+      "n": 128,
+      "date": "2026-12-15",
+      "title": "Pregonero — did a plugin's dashboard notice bring an attacker into your WordPress? Paste the plugin list and the wp_options table (WP-CLI, wp db query, CSV, JSON, Site Health or a phpMyAdmin SQL export): the 8 ExtendThemes plugins (Kubio ≤ 2.9.5 and others, 6 still closed on WordPress.org) and Popup Maker 1.17.1–1.24.0 whose remote notice feeds were poisoned in December 2026, the cached notices with scripts (named and any plugin's), the published indicators (_wp_xxxxxx_hd, xjox_ options and cron, fake plugins wp-object-cache-ext and wp-uploads-manager), active plugins hidden from the list; a plan that never opens wp-admin (skip-plugins commands, transient delete + cache flush, SQL instead of wp user list because mu-plugins still load, shuffle-salts) and a pre_http_request must-use plugin for closed plugins (English/Spanish); 26 tests",
+      "kind": "tool",
+      "theme": "CMS and e-commerce: WordPress (ISO week 51, odd) — poisoned plugin notice feeds (ExtendThemes/Kubio 2026-12-06, Popup Maker 2026-12-13): exposure, traces in wp_options, safe update without wp-admin",
+      "repo_url": "https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-128",
+      "demo_url": "https://freyesperales.github.io/dev-experiments-365/experiments/experiment-128/",
+      "mode": "monorepo",
+      "status": "completed",
+      "research_links": 28,
+      "minutes": 17,
+      "depth_check": "pass (17 min, 28 links: 17 fetched and read by the lead agent, 10 of them primary (WordPress.org plugin API and pages, WP-CLI and developer docs); 26/26 tests; demo checked headless in Playwright: verdicts EN/ES for 3 demos, no injected markup, no console errors)"
     }
   ]
 }

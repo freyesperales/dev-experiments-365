@@ -1,0 +1,30 @@
+### wp-core ###
+
+version: 6.9.4
+site_language: en_US
+home_url: https://example.com
+siteurl: https://example.com
+permalink: /%postname%/
+https_status: true
+multisite: false
+
+### wp-active-theme ###
+
+name: Mesmerize (mesmerize)
+version: 1.6.150
+author: Extend Themes
+
+### wp-mu-plugins (1) ###
+
+Health Check Troubleshooting Mode: version: 1.9.1, author: (undefined)
+
+### wp-plugins-active (4) ###
+
+Akismet Anti-spam: Spam Protection: version: 5.5, author: Automattic - Anti-spam Team, Auto-updates disabled
+Contact Form 7: version: 6.1.4, author: Takayuki Miyoshi, Auto-updates disabled
+Popup Maker: version: 1.20.5, author: Popup Maker, Auto-updates disabled
+WooCommerce: version: 10.4.1, author: Automattic, Auto-updates enabled
+
+### wp-plugins-inactive (1) ###
+
+Kubio AI Page Builder: version: 2.9.3, author: ExtendThemes, Auto-updates disabled

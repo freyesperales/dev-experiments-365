@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- This page uses no network at all: what you paste or drop is read in your browser and never sent anywhere. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none';">
+<meta name="referrer" content="no-referrer">
+<title>Pregonero — did a plugin's dashboard notice bring an attacker into your WordPress?</title>
+<meta name="description" content="Paste your WordPress plugin list and the wp_options table: Pregonero finds the plugins whose notice feeds were poisoned in December 2026 (Kubio and ExtendThemes, Popup Maker), the notices they cached and the traces the attackers left, and gives the safe order to fix it without opening wp-admin. Runs in your browser.">
+<style>
+  :root { --bg:#f3f1ec; --card:#fcfbf8; --ink:#1c1a17; --soft:#5d5850; --line:#d8d2c6; --accent:#28536b; --fix:#b42318; --fix-bg:#fdecea; --check:#955607; --check-bg:#fdf3dc; --ok:#2f6b1d; --ok-bg:#eaf5e3; --info:#475467; --info-bg:#eceff2; --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141412; --card:#1c1b19; --ink:#ece8e1; --soft:#aaa498; --line:#37332d; --accent:#8cc3e0; --fix:#ff8a80; --fix-bg:#3b1512; --check:#f5c462; --check-bg:#3a2a0c; --ok:#a8d98a; --ok-bg:#1c2b14; --info:#b8c0cc; --info-bg:#242a30; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 940px; margin: 0 auto; padding: 28px 16px 56px; }
+  header { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; letter-spacing: -0.02em; color: var(--accent); }
+  .hook { margin: 0 0 18px; color: var(--soft); max-width: 72ch; }
+  h2 { font-size: 1.15rem; margin: 28px 0 10px; }
+  button { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+  button:hover, .filebtn:hover { border-color: var(--accent); }
+  button:focus-visible, textarea:focus-visible, .filebtn:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  @media (prefers-color-scheme: dark) { button.primary { color: #0d1d26; } }
+  .filebtn { font: inherit; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; background: var(--card); cursor: pointer; position: relative; }
+  .filebtn input { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; }
+  .lang { display:flex; gap:6px; flex:none; }
+  label.title { font-weight: 600; display:block; margin-bottom: 4px; }
+  .drop { border: 2px dashed var(--line); border-radius: 12px; padding: 8px; background: var(--card); }
+  .drop.over { border-color: var(--accent); }
+  textarea { width: 100%; min-height: 190px; font: 13px/1.45 var(--mono); color: var(--ink); background: transparent; border: 0; padding: 6px; resize: vertical; }
+  .dropline { display:flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--soft); font-size: .92rem; padding: 2px 6px 4px; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin: 10px 0; }
+  .row small, .private, .hint { color: var(--soft); font-size: .9rem; }
+  details.how { margin: 6px 0 12px; color: var(--soft); font-size: .93rem; }
+  details.how summary { cursor: pointer; color: var(--ink); }
+  details.how ol { margin: 6px 0 0; padding-left: 20px; }
+  details.how li { margin: 4px 0; }
+  .alert { border:1px solid var(--fix); background: var(--fix-bg); border-radius: 10px; padding: 10px 14px; margin: 0 0 16px; font-size: .95rem; }
+  .verdict { margin-top: 18px; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); }
+  .verdict strong { font-size: 1.2rem; display:block; }
+  .verdict.compromised, .verdict.exposed { border-color: var(--fix); background: var(--fix-bg); } .verdict.compromised strong, .verdict.exposed strong { color: var(--fix); }
+  .verdict.check { border-color: var(--check); background: var(--check-bg); } .verdict.check strong { color: var(--check); }
+  .verdict.ok { border-color: var(--ok); background: var(--ok-bg); } .verdict.ok strong { color: var(--ok); }
+  .group { border: 1px solid var(--line); border-left-width: 5px; border-radius: 10px; background: var(--card); padding: 12px 14px; margin: 10px 0; }
+  .group.fix { border-left-color: var(--fix); } .group.check { border-left-color: var(--check); } .group.ok { border-left-color: var(--ok); } .group.info { border-left-color: var(--info); }
+  .top { display:flex; flex-wrap:wrap; gap: 6px 10px; align-items: baseline; }
+  .chip { font-size: .72rem; font-weight: 700; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; }
+  .chip.fix { color: var(--fix); background: var(--fix-bg); } .chip.check { color: var(--check); background: var(--check-bg); } .chip.ok { color: var(--ok); background: var(--ok-bg); } .chip.info { color: var(--info); background: var(--info-bg); }
+  .title2 { font-weight: 600; overflow-wrap: anywhere; }
+  .group p { margin: 6px 0 0; overflow-wrap: anywhere; }
+  .group p.fixline { padding-left: 10px; border-left: 2px solid var(--line); }
+  ol.steps { padding-left: 22px; } ol.steps li { margin: 10px 0; }
+  .cmd { display:flex; gap:8px; align-items:flex-start; margin: 6px 0 0; }
+  pre.code { flex: 1; margin: 0; padding: 8px 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; font: 12.5px/1.45 var(--mono); white-space: pre-wrap; word-break: break-all; max-height: 300px; overflow: auto; }
+  .panel { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 14px 16px; margin: 18px 0; }
+  .panel p { margin: 4px 0 10px; color: var(--soft); font-size: .93rem; }
+  a { color: var(--accent); overflow-wrap: anywhere; }
+  footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--soft); font-size: .88rem; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Pregonero</h1>
+      <p class="hook" data-t="hook"></p>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="l-en" aria-pressed="true">EN</button>
+      <button type="button" id="l-es" aria-pressed="false">ES</button>
+    </div>
+  </header>
+
+  <p class="alert" data-t="alert"></p>
+
+  <label class="title" for="input" data-t="label"></label>
+  <details class="how">
+    <summary data-t="how"></summary>
+    <ol>
+      <li><span data-t="how1"></span><div class="cmd"><pre class="code" id="c1"></pre></div></li>
+      <li><span data-t="how2"></span><div class="cmd"><pre class="code" id="c2"></pre></div></li>
+      <li data-t="how3"></li>
+      <li data-t="how4"></li>
+    </ol>
+  </details>
+  <div class="drop" id="drop">
+    <textarea id="input" spellcheck="false" autocomplete="off" aria-describedby="private"></textarea>
+    <div class="dropline">
+      <label class="filebtn"><span data-t="pick"></span><input type="file" id="file" multiple accept=".csv,.tsv,.txt,.sql,.json"></label>
+      <span data-t="drop"></span>
+    </div>
+  </div>
+  <div class="row">
+    <button type="button" class="primary" id="go" data-t="go"></button>
+    <small data-t="try"></small>
+    <button type="button" data-demo="exposed" data-t="d1"></button>
+    <button type="button" data-demo="compromised" data-t="d2"></button>
+    <button type="button" data-demo="sql" data-t="d3"></button>
+    <button type="button" data-demo="clean" data-t="d4"></button>
+  </div>
+  <p class="private" id="private" data-t="private"></p>
+
+  <section id="out" hidden aria-live="polite">
+    <div class="verdict" id="verdict"><strong id="vtext"></strong><span class="hint" id="vmeta"></span></div>
+    <h2 data-t="found"></h2>
+    <div id="findings"></div>
+    <div id="planbox" hidden>
+      <h2 data-t="plan"></h2>
+      <ol class="steps" id="steps"></ol>
+    </div>
+    <div class="panel" id="mubox" hidden>
+      <h2 style="margin-top:0" data-t="mu"></h2>
+      <p data-t="muwhy"></p>
+      <div class="cmd"><pre class="code" id="mucode"></pre></div>
+      <div class="row"><button type="button" id="mucopy" data-t="copy"></button><button type="button" id="mudl" data-t="download"></button></div>
+    </div>
+  </section>
+
+  <footer>
+    <p data-t="foot1"></p>
+    <p><span data-t="foot2"></span> <a href="https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-128">GitHub</a> · <a href="https://github.com/freyesperales/dev-experiments-365/blob/main/experiments/experiment-128/RESEARCH.md" data-t="sources"></a></p>
+    <p>Daily Security Lab · Experiment 128 of dev-experiments-365 — built by an AI agent directed by Francisco Reyes (farp.dev)</p>
+  </footer>
+</main>
+<script src="pregonero.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
