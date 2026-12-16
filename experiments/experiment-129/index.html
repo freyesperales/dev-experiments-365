@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- This policy is the proof that nothing leaves the page: connect-src 'none' blocks every network request from scripts. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Migaja — which of your cookies are missing Secure, HttpOnly or SameSite, and where to fix them</title>
+<meta name="description" content="Your scanner says your cookies are missing Secure, HttpOnly or SameSite, or that CORS is misconfigured. Paste the headers your site sends: see which cookies matter, who sets each one and where to fix it (PHP, WordPress, Laravel, nginx, Apache). Runs in your browser; nothing is uploaded.">
+<style>
+  :root { --bg:#f4f1ea; --card:#fdfbf6; --ink:#1f1b16; --soft:#625a4e; --line:#dcd4c4; --accent:#8a4b12; --fix:#b42318; --fix-bg:#fdecea; --check:#8a5a00; --check-bg:#fdf3dc; --ok:#2f6b1d; --ok-bg:#eaf5e3; --info:#475467; --info-bg:#eceff2; --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#15130f; --card:#1e1b16; --ink:#efe9de; --soft:#aca394; --line:#38332b; --accent:#f0b27a; --fix:#ff8a80; --fix-bg:#3b1512; --check:#f5c462; --check-bg:#3a2a0c; --ok:#a8d98a; --ok-bg:#1c2b14; --info:#b8c0cc; --info-bg:#242a30; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 940px; margin: 0 auto; padding: 28px 16px 56px; }
+  header { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; letter-spacing: -0.02em; color: var(--accent); }
+  .hook { margin: 0 0 18px; color: var(--soft); max-width: 70ch; }
+  h2 { font-size: 1.15rem; margin: 28px 0 10px; }
+  button { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  @media (prefers-color-scheme: dark) { button.primary { color: #23160a; } }
+  .lang { display:flex; gap:6px; flex:none; }
+  textarea { width: 100%; min-height: 220px; font: 13px/1.45 var(--mono); color: var(--ink); background: var(--card); border: 1px dashed var(--line); border-radius: 10px; padding: 12px; resize: vertical; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin: 10px 0; }
+  .row small, .private { color: var(--soft); font-size: .9rem; }
+  input[type=text] { font: 15px/1.4 var(--mono); color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; min-width: 0; flex: 1 1 220px; }
+  pre.cmd, pre.conf { margin: 8px 0; padding: 10px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; font: 13px/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .step { font-weight: 600; margin: 18px 0 4px; }
+  details.how { margin: 6px 0 12px; color: var(--soft); font-size: .93rem; }
+  details.how summary { cursor: pointer; color: var(--ink); }
+  .verdict { margin-top: 18px; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); }
+  .verdict strong { font-size: 1.2rem; display:block; }
+  .verdict.fix { border-color: var(--fix); background: var(--fix-bg); } .verdict.fix strong { color: var(--fix); }
+  .verdict.check { border-color: var(--check); background: var(--check-bg); } .verdict.check strong { color: var(--check); }
+  .verdict.ok { border-color: var(--ok); background: var(--ok-bg); } .verdict.ok strong { color: var(--ok); }
+  .tablewrap { overflow-x: auto; }
+  table.ck { border-collapse: collapse; width: 100%; font-size: .9rem; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+  table.ck th, table.ck td { padding: 7px 9px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+  table.ck th { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--soft); border-top: 0; }
+  table.ck td.name { font-family: var(--mono); overflow-wrap: anywhere; max-width: 280px; }
+  table.ck td.name small { display:block; font-family: system-ui, sans-serif; color: var(--soft); }
+  .y { color: var(--ok); font-weight: 700; } .n { color: var(--fix); font-weight: 700; } .m { color: var(--soft); }
+  tr.rej td { background: var(--fix-bg); }
+  .group { border: 1px solid var(--line); border-left-width: 5px; border-radius: 10px; background: var(--card); padding: 12px 14px; margin: 10px 0; }
+  .group.fix { border-left-color: var(--fix); } .group.check { border-left-color: var(--check); } .group.note { border-left-color: var(--info); }
+  .top { display:flex; flex-wrap:wrap; gap: 6px 10px; align-items: baseline; }
+  .chip { font-size: .72rem; font-weight: 700; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; }
+  .chip.fix { color: var(--fix); background: var(--fix-bg); } .chip.check { color: var(--check); background: var(--check-bg); } .chip.note { color: var(--info); background: var(--info-bg); }
+  .zap { font-family: var(--mono); font-size: .78rem; color: var(--soft); }
+  .title { font-weight: 600; overflow-wrap: anywhere; }
+  .group p { margin: 6px 0 0; overflow-wrap: anywhere; }
+  .group p.todo { padding-left: 10px; border-left: 2px solid var(--line); }
+  .fixbox { border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: 10px 14px; margin: 10px 0; }
+  .fixbox h3 { font-size: 1rem; margin: 0 0 4px; }
+  ul.zaps { list-style: none; padding: 0; font-family: var(--mono); font-size: .88rem; }
+  a { color: var(--accent); overflow-wrap: anywhere; }
+  footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--soft); font-size: .88rem; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Migaja</h1>
+      <p class="hook" data-t="hook">Your scanner says your cookies are missing Secure, HttpOnly or SameSite, or that CORS is misconfigured. Paste the headers your site sends and see which cookies actually matter, who sets each one, and where to fix it.</p>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="l-en" aria-pressed="true">EN</button>
+      <button type="button" id="l-es" aria-pressed="false">ES</button>
+    </div>
+  </header>
+
+  <p class="step" data-t="s1">1. Write your domain and copy the command</p>
+  <div class="row">
+    <input type="text" id="domain" autocomplete="off" spellcheck="false" placeholder="example.com" aria-label="Domain">
+    <button type="button" id="sh" aria-pressed="true">Mac / Linux</button>
+    <button type="button" id="ps" aria-pressed="false">Windows PowerShell</button>
+    <button type="button" id="copy" data-t="copy">Copy</button>
+  </div>
+  <pre class="cmd" id="cmd"></pre>
+  <p class="private" data-t="cmdnote">The command asks your own home page and its /wp-json/ address for their headers, saying it comes from a made-up site (cors-check.invalid) so you can see whether the server trusts any origin. Add your login, account or cart page: many sites only set session cookies there. This page never contacts your site.</p>
+
+  <p class="step"><label for="input" data-t="s2">2. Paste what the command printed (or the response headers from your browser's DevTools, or your scanner's Set-Cookie lines)</label></p>
+  <textarea id="input" spellcheck="false" autocomplete="off" placeholder="> https://example.com/&#10;HTTP/2 200&#10;set-cookie: PHPSESSID=…; path=/&#10;..."></textarea>
+  <details class="how">
+    <summary data-t="how">My paste has no "&gt; https://…" line</summary>
+    <div class="row">
+      <label for="start" data-t="startlabel">Address of the page:</label>
+      <input type="text" id="start" autocomplete="off" spellcheck="false" placeholder="https://example.com/">
+    </div>
+  </details>
+  <div class="row">
+    <button type="button" class="primary" id="go" data-t="go">Check the cookies</button>
+    <button type="button" id="clear" data-t="clear">Clear</button>
+  </div>
+  <div class="row">
+    <small data-t="try">Try an example:</small>
+    <button type="button" data-demo="shop" data-t="d1">WooCommerce shop behind a CDN</button>
+    <button type="button" data-demo="payment" data-t="d2">Cart lost after payment</button>
+    <button type="button" data-demo="api" data-t="d3">API with CORS problems</button>
+    <button type="button" data-demo="clean" data-t="d4">Done right</button>
+  </div>
+  <p class="private" data-t="private">Runs only in your browser. This page blocks its own network access, so what you paste never leaves your computer. Cookie values can be session keys: do not paste them anywhere else.</p>
+
+  <section id="out" hidden aria-live="polite">
+    <div id="verdict" class="verdict"><strong id="vtext"></strong><span id="vsub"></span></div>
+    <section id="ck-s">
+      <h2 data-t="cookies">Your cookies</h2>
+      <div class="tablewrap"><table class="ck"><thead><tr><th data-t="th1">Cookie</th><th>Secure</th><th>HttpOnly</th><th>SameSite</th><th data-t="th2">Scope</th><th data-t="th3">Lifetime</th></tr></thead><tbody id="rows"></tbody></table></div>
+    </section>
+    <h2 data-t="found">What we found</h2>
+    <div id="findings"></div>
+    <section id="fix-s" hidden>
+      <h2 data-t="where">Where to fix</h2>
+      <div id="fixes"></div>
+    </section>
+    <section id="zap-s" hidden>
+      <h2 data-t="zap">What your scanner calls it (OWASP ZAP)</h2>
+      <ul class="zaps" id="zaps"></ul>
+    </section>
+  </section>
+
+  <footer>
+    <p data-t="foot1">Migaja reads what you paste. It only sees the cookies set in those answers (not the ones set later by JavaScript or on pages you did not include), and it cannot tell which origins you intend to trust. Rules and quoted texts come from the IETF cookies draft (rfc6265bis, working copy of 10 December 2026), MDN's Set-Cookie and CORS pages, Chrome's 400-day cap, the PHP 8.6 release notes, the WordPress HTTPS guide, the Laravel session config, nginx and Apache docs and the OWASP ZAP alert list. A clean result here is not a security audit.</p>
+    <p>Daily Security Lab · Experiment 129 of <a href="https://github.com/freyesperales/dev-experiments-365">dev-experiments-365</a> — built by an AI agent directed by Francisco Reyes (farp.dev) · <a href="https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-129">code (MIT)</a></p>
+  </footer>
+</main>
+<script src="migaja.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

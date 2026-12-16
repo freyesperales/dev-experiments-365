@@ -1,5 +1,5 @@
 {
-  "last_number": 128,
+  "last_number": 129,
   "entries": [
     {
       "n": 1,
@@ -1251,6 +1251,20 @@
       "research_links": 28,
       "minutes": 17,
       "depth_check": "pass (17 min, 28 links: 17 fetched and read by the lead agent, 10 of them primary (WordPress.org plugin API and pages, WP-CLI and developer docs); 26/26 tests; demo checked headless in Playwright: verdicts EN/ES for 3 demos, no injected markup, no console errors)"
+    },
+    {
+      "n": 129,
+      "date": "2026-12-16",
+      "title": "Migaja — your scanner says your cookies lack Secure, HttpOnly or SameSite, or that CORS is misconfigured? Paste the headers your site sends (curl -D -, curl -I/-v, DevTools, scanner Set-Cookie lines): cookie by cookie which flags are missing and which matter (session, login, cart vs CSRF token, provider and platform cookies), which ones the browser throws away (SameSite=None without Secure, __Host-/__Secure- and Partitioned rules, Secure over http, foreign Domain, 4096/1024-byte limits per the cookies draft of 2026-12-10), WordPress issuing login cookies as if the site were plain HTTP (is_ssl behind a CDN), parent-domain scope, 400-day cap, emails and JWTs in values; CORS that copies back a made-up origin with credentials, trusts null, * with credentials or on API/login addresses, missing Vary: Origin; where to fix it (WordPress HTTPS guide snippet, php.ini with PHP 8.6's new session defaults, Laravel .env, nginx proxy_cookie_flags per cookie, Apache Header edit) and the OWASP ZAP alert id of every finding (English/Spanish); 25 tests",
+      "kind": "tool",
+      "theme": "web hygiene (cookie attributes Secure/HttpOnly/SameSite/prefixes/Partitioned/Domain/lifetime per the rfc6265bis draft of 2026-12-10, PHP 8.6 session defaults of 2026-11-19, CORS origin reflection, null origin and credentials; mapped to OWASP ZAP alerts)",
+      "repo_url": "https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-129",
+      "demo_url": "https://freyesperales.github.io/dev-experiments-365/experiments/experiment-129/",
+      "mode": "monorepo",
+      "status": "completed",
+      "research_links": 25,
+      "minutes": 15,
+      "depth_check": "pass (15 min, 25 links opened in this run: 13 fetched and read by the lead agent, all primary (IETF cookies draft working copy, MDN Set-Cookie and CORS, PHP manual and 8.6 release, Chrome, OWASP ZAP, WordPress source and HTTPS guide, Laravel config, nginx, Apache), 12 by three parallel scouts; 25/25 tests; demo checked headless in Playwright: 4 examples, EN/ES, command builder, no console errors)"
     }
   ]
 }
