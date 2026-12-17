@@ -1,5 +1,5 @@
 {
-  "last_number": 129,
+  "last_number": 130,
   "entries": [
     {
       "n": 1,
@@ -1265,6 +1265,20 @@
       "research_links": 25,
       "minutes": 15,
       "depth_check": "pass (15 min, 25 links opened in this run: 13 fetched and read by the lead agent, all primary (IETF cookies draft working copy, MDN Set-Cookie and CORS, PHP manual and 8.6 release, Chrome, OWASP ZAP, WordPress source and HTTPS guide, Laravel config, nginx, Apache), 12 by three parallel scouts; 25/25 tests; demo checked headless in Playwright: 4 examples, EN/ES, command builder, no console errors)"
+    },
+    {
+      "n": 130,
+      "date": "2026-12-17",
+      "title": "Zaguán — before you install a Claude Code plugin, an Agent Skill or a marketplace, drop its folder or .zip: what runs by itself on your computer (hooks from hooks.json, the manifest, skill frontmatter and marketplace entries; monitors; MCP and LSP servers; skill !`command` injection), followed into the scripts they call; what Claude may run without asking (allowed-tools, bin/ programs that shadow git or curl); what it tells Claude (skills, commands, agents) including instructions hidden in Unicode tag characters, decoded; rules for network piped into a shell, keys read and sent, the 'backup' git remote campaign of 2026-12-05 (Unit 42: 531 domains, domain and file hash as indicators), permission bypass, deletes by variable, run-time npx/uvx, reserved Anthropic-looking names, plaintext userConfig secrets; a SHA-256 fingerprint and a version comparison that shows what an update newly runs (English/Spanish); 23 tests",
+      "kind": "tool",
+      "theme": "AI agents (pre-install review of Claude Code plugins, Agent Skills and marketplaces: hooks, monitors, MCP/LSP servers, skill shell injection, allowed-tools, bin/ PATH shadowing, hidden Unicode instructions, git backup-remote exfiltration campaign of 2026-12-05, auto-update drift)",
+      "repo_url": "https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-130",
+      "demo_url": "https://freyesperales.github.io/dev-experiments-365/experiments/experiment-130/",
+      "mode": "monorepo",
+      "status": "completed",
+      "research_links": 26,
+      "minutes": 16,
+      "depth_check": "pass (16 min, 26 links opened in this run: 4 primary sources re-opened and read by the lead agent (Claude Code plugin security, plugin manifest reference, skills docs, Unit 42 indicator file), 22 by three parallel scouts, 15 of them primary (docs, advisories, issue trackers, tool repos); 23/23 tests; demo checked headless in Playwright: 4 examples, EN/ES, .zip and folder pickers, update comparison, no console errors, no network requests)"
     }
   ]
 }

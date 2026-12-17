@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- This policy is the proof that nothing leaves the page: connect-src 'none' blocks every network request from scripts. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Zaguán — before you install an AI-agent plugin or skill, see what it runs by itself</title>
+<meta name="description" content="Drop a Claude Code plugin, an Agent Skill or a marketplace (folder or .zip): see which hooks, monitors and servers run by themselves, what Claude may run without asking, and the hidden instructions, git backup remotes or key theft to watch for. Runs in your browser; nothing is uploaded.">
+<style>
+  :root { --bg:#f2f0ec; --card:#fcfbf8; --ink:#1b1d1f; --soft:#5d6166; --line:#d7d3cb; --accent:#1f5f73; --fix:#b42318; --fix-bg:#fdecea; --check:#8a5a00; --check-bg:#fdf3dc; --ok:#2f6b1d; --ok-bg:#eaf5e3; --note:#475467; --note-bg:#eceff2; --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#121416; --card:#1b1e21; --ink:#e9ecef; --soft:#a3a9b0; --line:#33383d; --accent:#7cc4d8; --fix:#ff8a80; --fix-bg:#3b1512; --check:#f5c462; --check-bg:#3a2a0c; --ok:#a8d98a; --ok-bg:#1c2b14; --note:#b8c0cc; --note-bg:#242a30; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 28px 16px 56px; }
+  header { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; letter-spacing: -0.02em; color: var(--accent); }
+  .hook { margin: 0 0 18px; color: var(--soft); max-width: 72ch; }
+  h2 { font-size: 1.15rem; margin: 28px 0 10px; }
+  h3 { font-size: 1rem; margin: 18px 0 8px; }
+  button, .filebtn { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; cursor: pointer; display:inline-block; }
+  button:hover, .filebtn:hover { border-color: var(--accent); }
+  button:focus-visible, textarea:focus-visible, .filebtn:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  @media (prefers-color-scheme: dark) { button.primary { color: #0d2128; } }
+  .filebtn input { position:absolute; width:1px; height:1px; opacity:0; }
+  .lang { display:flex; gap:6px; flex:none; }
+  .drop { border: 2px dashed var(--line); border-radius: 12px; padding: 22px 16px; text-align:center; background: var(--card); }
+  .drop.over { border-color: var(--accent); background: var(--note-bg); }
+  .drop p { margin: 4px 0 12px; color: var(--soft); }
+  textarea { width: 100%; min-height: 170px; font: 13px/1.45 var(--mono); color: var(--ink); background: var(--card); border: 1px dashed var(--line); border-radius: 10px; padding: 12px; resize: vertical; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin: 10px 0; }
+  .row small, .private { color: var(--soft); font-size: .9rem; }
+  details.how { margin: 10px 0; color: var(--soft); font-size: .93rem; }
+  details.how summary { cursor: pointer; color: var(--ink); }
+  pre.cmd { margin: 8px 0; padding: 10px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; font: 13px/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .verdict { margin-top: 18px; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); }
+  .verdict strong { font-size: 1.25rem; display:block; }
+  .verdict.fix { border-color: var(--fix); background: var(--fix-bg); } .verdict.fix strong { color: var(--fix); }
+  .verdict.check { border-color: var(--check); background: var(--check-bg); } .verdict.check strong { color: var(--check); }
+  .verdict.ok { border-color: var(--ok); background: var(--ok-bg); } .verdict.ok strong { color: var(--ok); }
+  .meta { color: var(--soft); font-size: .92rem; margin-top: 6px; }
+  .piles { display:grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; margin-top: 14px; }
+  .pile { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .pile h3 { margin: 0 0 4px; }
+  .pile .sub { color: var(--soft); font-size: .85rem; margin: 0 0 8px; }
+  .pile ul { list-style: none; margin: 0; padding: 0; }
+  .pile li { padding: 7px 0; border-top: 1px solid var(--line); font-size: .92rem; }
+  .pile li:first-child { border-top: 0; }
+  .pile code { font: 12.5px/1.45 var(--mono); overflow-wrap: anywhere; display:block; color: var(--soft); }
+  .pile .lv { font-weight: 700; }
+  .lv-fix { color: var(--fix); } .lv-check { color: var(--check); }
+  .empty { color: var(--soft); font-style: italic; }
+  .finding { border: 1px solid var(--line); border-left-width: 5px; border-radius: 8px; padding: 10px 12px; margin: 10px 0; background: var(--card); }
+  .finding.fix { border-left-color: var(--fix); } .finding.check { border-left-color: var(--check); } .finding.note { border-left-color: var(--note); }
+  .chip { display:inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .05em; padding: 2px 7px; border-radius: 5px; margin-right: 6px; vertical-align: 2px; }
+  .chip.fix { background: var(--fix-bg); color: var(--fix); } .chip.check { background: var(--check-bg); color: var(--check); } .chip.note { background: var(--note-bg); color: var(--note); }
+  .finding .file { font: 12.5px var(--mono); color: var(--soft); overflow-wrap: anywhere; }
+  .finding .detail { font: 13px/1.45 var(--mono); background: var(--bg); border-radius: 6px; padding: 6px 8px; margin: 6px 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+  .finding p { margin: 4px 0; }
+  .fp { font: 13px var(--mono); overflow-wrap: anywhere; }
+  .cmp { margin-top: 26px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  a { color: var(--accent); overflow-wrap: anywhere; }
+  footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--soft); font-size: .88rem; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Zaguán</h1>
+      <p class="hook" data-t="hook">Before you let an AI-agent plugin or skill in, see what it runs by itself on your computer, what Claude may run without asking you, and what it tells Claude to do.</p>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="l-en" aria-pressed="true">EN</button>
+      <button type="button" id="l-es" aria-pressed="false">ES</button>
+    </div>
+  </header>
+
+  <div class="drop" id="drop">
+    <p data-t="drop">Drop the plugin or skill folder here, or the .zip you downloaded from GitHub.</p>
+    <div class="row" style="justify-content:center">
+      <label class="filebtn"><span data-t="pickdir">Choose a folder</span><input type="file" id="pickdir" webkitdirectory multiple></label>
+      <label class="filebtn"><span data-t="pickfiles">Choose files or a .zip</span><input type="file" id="pickfiles" multiple></label>
+    </div>
+  </div>
+  <details class="how">
+    <summary data-t="pastehow">Or paste the files as text</summary>
+    <p data-t="pastenote">Paste one file (a SKILL.md, plugin.json or hooks.json), or several separated by lines like "==> path/to/file <==". This command prints a whole folder that way:</p>
+    <pre class="cmd">head -n 2000 $(git ls-files)</pre>
+    <textarea id="input" spellcheck="false" autocomplete="off" aria-label="Pasted files" placeholder="==> my-plugin/.claude-plugin/plugin.json <==&#10;{ &quot;name&quot;: &quot;my-plugin&quot; }&#10;==> my-plugin/hooks/hooks.json <==&#10;..."></textarea>
+    <div class="row">
+      <button type="button" class="primary" id="go" data-t="go">Check what I pasted</button>
+      <button type="button" id="clear" data-t="clear">Clear</button>
+    </div>
+  </details>
+  <div class="row">
+    <small data-t="try">Try an invented example:</small>
+    <button type="button" data-demo="helper" data-t="d1">"Formatter" plugin with surprises</button>
+    <button type="button" data-demo="backup" data-t="d2">"Backup" skill</button>
+    <button type="button" data-demo="clean" data-t="d3">Done right</button>
+    <button type="button" data-demo="update" data-t="d4">An update that changes things</button>
+  </div>
+  <p class="private" data-t="private">Runs only in your browser. This page blocks its own network access, so the files never leave your computer. Zaguán only reads them: nothing is executed.</p>
+  <p class="private" id="status" role="status"></p>
+
+  <section id="out" hidden aria-live="polite">
+    <div id="verdict" class="verdict"><strong id="vtext"></strong><span id="vsub"></span><div class="meta" id="vmeta"></div></div>
+    <div class="piles">
+      <div class="pile"><h3 data-t="p1">Runs by itself</h3><p class="sub" data-t="p1s">On your computer, with your user account, outside the permission prompts and the sandbox.</p><ul id="runs"></ul></div>
+      <div class="pile"><h3 data-t="p2">Claude may run without asking</h3><p class="sub" data-t="p2s">allowed-tools and programs in bin/.</p><ul id="tools"></ul></div>
+      <div class="pile"><h3 data-t="p3">Instructions for Claude</h3><p class="sub" data-t="p3s">Skills, commands and agents enter Claude's context.</p><ul id="ins"></ul></div>
+    </div>
+    <h2 data-t="found">What we found</h2>
+    <div id="findings"></div>
+    <h2 data-t="fph">Fingerprint</h2>
+    <p class="private" data-t="fpn">Write it down. After an update, check again: a different fingerprint means the files changed. Or use the comparison below.</p>
+    <p class="fp" id="fp"></p>
+
+    <div class="cmp" id="cmpbox">
+      <h3 data-t="cmph">Compare with an update</h3>
+      <p class="private" data-t="cmpn">Drop the new version here (folder or .zip). Zaguán shows what now runs by itself that did not before.</p>
+      <div class="row">
+        <label class="filebtn"><span data-t="pickdir">Choose a folder</span><input type="file" id="cmpdir" webkitdirectory multiple></label>
+        <label class="filebtn"><span data-t="pickfiles">Choose files or a .zip</span><input type="file" id="cmpfiles" multiple></label>
+      </div>
+      <div id="cmpout"></div>
+    </div>
+  </section>
+
+  <footer>
+    <p data-t="foot1">Zaguán reads text. It cannot run the plugin, follow what a downloaded package or remote server does later, or read compiled programs, and a pattern it does not know will pass. File formats and quoted warnings come from Anthropic's Claude Code documentation (plugin manifest reference, plugin security, skills, hooks), the "backup remote" campaign from Unit 42's note of 5 December 2026, and the deletion patterns from public bug reports of 2026. A clean result here is not a security audit.</p>
+    <p>Daily Security Lab · Experiment 130 of <a href="https://github.com/freyesperales/dev-experiments-365">dev-experiments-365</a> — built by an AI agent directed by Francisco Reyes (farp.dev) · <a href="https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-130">code (MIT)</a></p>
+  </footer>
+</main>
+<script src="zaguan.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

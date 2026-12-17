@@ -323,5 +323,10 @@
     "n": 129,
     "slug": "migaja",
     "hook": "A scanner or a pentest report says your cookies are missing Secure, HttpOnly or SameSite, or that CORS is misconfigured. Paste the headers your site sends: Migaja says which cookies matter, which ones the browser throws away (the cart lost after the payment page), who sets each one and exactly where to fix it for WordPress, PHP 8.6, Laravel, nginx or Apache. Runs in your browser."
+  },
+  {
+    "n": 130,
+    "slug": "zaguan",
+    "hook": "Your team installs Claude Code plugins and skills from GitHub. Before saying yes, drop the folder or the .zip into Zaguán: it shows what runs by itself on your computer, what Claude may run without asking, and what the plugin tells Claude, including instructions hidden in invisible characters and the 'backup' git remote that copies your code elsewhere. After an update, it shows what changed. Runs in your browser; nothing is uploaded."
   }
 ]
