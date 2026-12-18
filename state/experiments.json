@@ -1,5 +1,5 @@
 {
-  "last_number": 130,
+  "last_number": 131,
   "entries": [
     {
       "n": 1,
@@ -952,7 +952,7 @@
       "mode": "monorepo",
       "status": "completed",
       "research_links": 43,
-      "minutes": 20,
+      "minutes": 15,
       "depth_check": "pass (20 min, 43 links in 41 rows, 14 primary, 16 rows where the lead agent downloaded the page with HTTP 200 and read the fact, incl. RFC 9990 Appendix A/B and sections 3.5.2 and 8.1, RFC 9989 A.6 and RFC 7489 Appendix C; 3 scouts in parallel; 32/32 tests; demo checked headless via Playwright with 16 checks: 4 samples in EN/ES, real fixture files through the file input, a dropped .gz in the RFC 9990 format, fetch blocked by the page CSP, 375px without horizontal scroll, 0 console errors other than the deliberate CSP block, 0 external requests)"
     },
     {
@@ -1279,6 +1279,20 @@
       "research_links": 26,
       "minutes": 16,
       "depth_check": "pass (16 min, 26 links opened in this run: 4 primary sources re-opened and read by the lead agent (Claude Code plugin security, plugin manifest reference, skills docs, Unit 42 indicator file), 22 by three parallel scouts, 15 of them primary (docs, advisories, issue trackers, tool repos); 23/23 tests; demo checked headless in Playwright: 4 examples, EN/ES, .zip and folder pickers, update comparison, no console errors, no network requests)"
+    },
+    {
+      "n": 131,
+      "date": "2026-12-18",
+      "title": "Delator — does your CI log give your secrets away? Paste or drop a GitHub Actions run log (or any build log, or the log .zip): about 20 key formats found in plain text and in disguise (xxd -p hex joined across lines, base64/base64url, gzip+base64 in EXFILB64:: chunks, reversed and reversed base64, a dot after every character, URL-encoded; up to three layers), decoded environment dumps and kubeconfigs, NAME.HEX/.REV/.DOT copies of values of any format; traces of the bex-co/bex (2026-12-15), HashiCorp (2026-12-05) and WFX Phantom (November 2026) campaigns: markers, toJSON(secrets), secrets piped into xxd/base64/rev/sed, Runner.Worker memory reads, OIDC requests, webhook.site/Telegram/tunnels, bare-IP sends, secret-named artifacts; keys always shown cut; plan in order: rotate, delete logs, artifacts, entry point, run-number gaps, prevention (English/Spanish); 19 tests",
+      "kind": "tool",
+      "theme": "secrets in repos and supply chain (secrets printed to CI run logs in disguise to slip past masking: hex, base64, gzip+base64, reversed, dotted; GitHub log secret scanning GA 2026-12-08 only on Enterprise Cloud; bex-co/bex, HashiCorp and WFX Phantom campaigns) + weekly report 2026-W51",
+      "repo_url": "https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-131",
+      "demo_url": "https://freyesperales.github.io/dev-experiments-365/experiments/experiment-131/",
+      "mode": "monorepo",
+      "status": "completed",
+      "research_links": 18,
+      "minutes": 15,
+      "depth_check": "pass (15 min, 18 links opened in this run: 6 primary sources re-opened and read by the lead agent (StepSecurity bex and HashiCorp reports, WFX Phantom report, GitHub changelog 2026-12-08, GitHub Docs secure use and workflow run logs), 12 by three parallel scouts, most of them primary (changelogs, docs, advisory, community discussions, tool docs); 19/19 tests; 0 false alarms on two real public logs of 2,079 and 52,437 lines; demo checked headless in Playwright: 3 examples, Spanish UI, gzip via DecompressionStream, no key shown whole)"
     }
   ]
 }

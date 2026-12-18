@@ -328,5 +328,10 @@
     "n": 130,
     "slug": "zaguan",
     "hook": "Your team installs Claude Code plugins and skills from GitHub. Before saying yes, drop the folder or the .zip into Zaguán: it shows what runs by itself on your computer, what Claude may run without asking, and what the plugin tells Claude, including instructions hidden in invisible characters and the 'backup' git remote that copies your code elsewhere. After an update, it shows what changed. Runs in your browser; nothing is uploaded."
+  },
+  {
+    "n": 131,
+    "slug": "delator",
+    "hook": "This month, attacks on GitHub projects printed stolen keys to the public build log in hex, compressed base64 or backwards, so GitHub would not hide them. Paste a run log into Delator: it decodes what looks encoded, tells you which key is exposed and what to do first (rotate it, then delete the log). Runs in your browser; nothing is uploaded."
   }
 ]
