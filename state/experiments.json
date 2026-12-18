@@ -952,7 +952,7 @@
       "mode": "monorepo",
       "status": "completed",
       "research_links": 43,
-      "minutes": 15,
+      "minutes": 20,
       "depth_check": "pass (20 min, 43 links in 41 rows, 14 primary, 16 rows where the lead agent downloaded the page with HTTP 200 and read the fact, incl. RFC 9990 Appendix A/B and sections 3.5.2 and 8.1, RFC 9989 A.6 and RFC 7489 Appendix C; 3 scouts in parallel; 32/32 tests; demo checked headless via Playwright with 16 checks: 4 samples in EN/ES, real fixture files through the file input, a dropped .gz in the RFC 9990 format, fetch blocked by the page CSP, 375px without horizontal scroll, 0 console errors other than the deliberate CSP block, 0 external requests)"
     },
     {
