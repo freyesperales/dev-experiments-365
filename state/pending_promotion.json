@@ -333,5 +333,10 @@
     "n": 131,
     "slug": "delator",
     "hook": "This month, attacks on GitHub projects printed stolen keys to the public build log in hex, compressed base64 or backwards, so GitHub would not hide them. Paste a run log into Delator: it decodes what looks encoded, tells you which key is exposed and what to do first (rotate it, then delete the log). Runs in your browser; nothing is uploaded."
+  },
+  {
+    "n": 132,
+    "slug": "astro-docs-v6-changelog-links",
+    "hook": "Saturday open-source fix: the Astro 6 upgrade guide sent people to four adapter changelogs that returned 404 because the branch they pointed to was deleted. A four-line pull request points them to the right place."
   }
 ]

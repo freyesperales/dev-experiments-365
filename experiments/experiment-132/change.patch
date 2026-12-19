@@ -1,0 +1,35 @@
+From 5889559fe24a285eb0f53e89beeddcf78e7066c7 Mon Sep 17 00:00:00 2001
+From: Francisco Reyes <21211939+freyesperales@users.noreply.github.com>
+Date: Sat, 19 Dec 2026 15:19:57 +0100
+Subject: [PATCH] Fix adapter CHANGELOG links in the v6 upgrade guide
+
+The links pointed to the next branch of withastro/astro, which no longer
+exists (404). They now point to main.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ src/content/docs/en/guides/upgrade-to/v6.mdx | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/src/content/docs/en/guides/upgrade-to/v6.mdx b/src/content/docs/en/guides/upgrade-to/v6.mdx
+index f92797f..f35c0e7 100644
+--- a/src/content/docs/en/guides/upgrade-to/v6.mdx
++++ b/src/content/docs/en/guides/upgrade-to/v6.mdx
+@@ -192,10 +192,10 @@ In particular, Astro's Cloudflare adapter has undergone significant changes, and
+ 
+ If you are using an Astro adapter for on-demand rendering or other platform-specific features, please check your specific adapter's changelog for upgrade guidance:
+ 
+-- [`@astrojs/cloudflare` CHANGELOG](https://github.com/withastro/astro/blob/next/packages/integrations/cloudflare/CHANGELOG.md)
+-- [`@astrojs/netlify` CHANGELOG](https://github.com/withastro/astro/blob/next/packages/integrations/netlify/CHANGELOG.md)
+-- [`@astrojs/node` CHANGELOG](https://github.com/withastro/astro/blob/next/packages/integrations/node/CHANGELOG.md)
+-- [`@astrojs/vercel` CHANGELOG](https://github.com/withastro/astro/blob/next/packages/integrations/vercel/CHANGELOG.md)
++- [`@astrojs/cloudflare` CHANGELOG](https://github.com/withastro/astro/blob/main/packages/integrations/cloudflare/CHANGELOG.md)
++- [`@astrojs/netlify` CHANGELOG](https://github.com/withastro/astro/blob/main/packages/integrations/netlify/CHANGELOG.md)
++- [`@astrojs/node` CHANGELOG](https://github.com/withastro/astro/blob/main/packages/integrations/node/CHANGELOG.md)
++- [`@astrojs/vercel` CHANGELOG](https://github.com/withastro/astro/blob/main/packages/integrations/vercel/CHANGELOG.md)
+ 
+ ## Legacy
+ 
+-- 
+2.56.1.windows.2
+

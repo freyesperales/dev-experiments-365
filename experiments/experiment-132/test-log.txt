@@ -1,0 +1,23 @@
+# Reproduction log — experiment 132 (2026-12-19T14:19:43Z)
+
+## Before (links in withastro/docs main, src/content/docs/en/guides/upgrade-to/v6.mdx lines 195-198)
+404 https://github.com/withastro/astro/blob/next/packages/integrations/cloudflare/CHANGELOG.md
+404 https://github.com/withastro/astro/blob/next/packages/integrations/netlify/CHANGELOG.md
+404 https://github.com/withastro/astro/blob/next/packages/integrations/node/CHANGELOG.md
+404 https://github.com/withastro/astro/blob/next/packages/integrations/vercel/CHANGELOG.md
+
+Branch check: gh api repos/withastro/astro/branches/next
+{"message":"Branch not found","documentation_url":"https://docs.github.com/rest/branches/branches#get-a-branch","status":"404"}gh: Branch not found (HTTP 404)
+
+## After (replacement links)
+200 https://github.com/withastro/astro/blob/main/packages/integrations/cloudflare/CHANGELOG.md
+200 https://github.com/withastro/astro/blob/main/packages/integrations/netlify/CHANGELOG.md
+200 https://github.com/withastro/astro/blob/main/packages/integrations/node/CHANGELOG.md
+200 https://github.com/withastro/astro/blob/main/packages/integrations/vercel/CHANGELOG.md
+
+## Full scan of src/content/docs/en (444 files, 1709 links) — real dead links only (placeholders like acme/my-site/your-database excluded)
+404 github.com/withastro/astro/blob/next/packages/integrations/{cloudflare,netlify,node,vercel}/CHANGELOG.md <- guides/upgrade-to/v6.mdx  (fixed in this PR)
+404 github.com/withastro/astro/blob/refs/heads/next/packages/astro/CHANGELOG.md <- reference/configuration-reference.mdx  (generated from withastro/astro packages/astro/src/types/public/config.ts; not touched)
+404 github.com/withastro/roadmap/blob/actions/proposals/0046-actions.md <- reference/errors/action-query-string-invalid-error.mdx, actions-used-with-for-get-error.mdx  (generated; these errors no longer exist in withastro/astro main; not touched)
+404 yarnpkg.com/features/pnp <- guides/troubleshooting.mdx  (Wayback shows 200 on 2026-12-05; possibly temporary; not touched)
+404 docs.deno.com/deploy/manual/deployctl <- guides/deploy/deno.mdx  (needs a rewrite, not a link swap; not touched)

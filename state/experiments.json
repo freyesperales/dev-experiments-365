@@ -1,5 +1,5 @@
 {
-  "last_number": 131,
+  "last_number": 132,
   "entries": [
     {
       "n": 1,
@@ -1293,6 +1293,21 @@
       "research_links": 18,
       "minutes": 15,
       "depth_check": "pass (15 min, 18 links opened in this run: 6 primary sources re-opened and read by the lead agent (StepSecurity bex and HashiCorp reports, WFX Phantom report, GitHub changelog 2026-12-08, GitHub Docs secure use and workflow run logs), 12 by three parallel scouts, most of them primary (changelogs, docs, advisory, community discussions, tool docs); 19/19 tests; 0 false alarms on two real public logs of 2,079 and 52,437 lines; demo checked headless in Playwright: 3 examples, Spanish UI, gzip via DecompressionStream, no key shown whole)"
+    },
+    {
+      "n": 132,
+      "date": "2026-12-19",
+      "title": "Saturday OSS — Astro docs: the v6 upgrade guide's four adapter CHANGELOG links (Cloudflare, Netlify, Node, Vercel) pointed to the deleted next branch of withastro/astro (404); now main, after a link check of all 444 English pages (1,709 external links); PR withastro/docs#15306. sharp (AI policy asks for the contributor's own words), Next.js (duplicates open) and the stale Astro Actions error pages were checked and dropped",
+      "kind": "oss-contribution",
+      "theme": "open-source contribution (docs, Astro, used in Francisco's web projects)",
+      "repo_url": "https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-132",
+      "demo_url": null,
+      "pr_url": "https://github.com/withastro/docs/pull/15306",
+      "mode": "monorepo",
+      "status": "completed",
+      "research_links": 28,
+      "minutes": 9,
+      "depth_gate": "PASS: 28 sources requested in this run, 15+ primary (repo files, CONTRIBUTING guides and AI policies of sharp, Next.js and Astro, GitHub API branch check, open PRs, Wayback CDX); link checks over 4 repositories (sharp 815, lucide 75, Next.js 1,286, Astro 1,709 links), failures triaged; reproduction 404 before, 200 after; PR open, 1 file, +4 -4; elapsed 9 min, under the 10-minute floor written for tool days; content checks met, as on previous Saturdays (research done by the main agent, no scouts: link checks and policy checks)."
     }
   ]
 }
