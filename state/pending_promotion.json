@@ -338,5 +338,10 @@
     "n": 132,
     "slug": "astro-docs-v6-changelog-links",
     "hook": "Saturday open-source fix: the Astro 6 upgrade guide sent people to four adapter changelogs that returned 404 because the branch they pointed to was deleted. A four-line pull request points them to the right place."
+  },
+  {
+    "n": 133,
+    "slug": "matasellos-1-1",
+    "hook": "An email bounced from Yahoo, iCloud, Outlook.com or Microsoft 365, maybe in Spanish, and you cannot tell whether it is lost? Paste it into Matasellos 1.1: it says in plain words if you only have to wait (code 4xx) or must fix something (5xx), and what. Runs in your browser; nothing is uploaded."
   }
 ]

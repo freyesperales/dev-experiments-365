@@ -1,5 +1,5 @@
 {
-  "last_number": 132,
+  "last_number": 133,
   "entries": [
     {
       "n": 1,
@@ -1308,6 +1308,20 @@
       "research_links": 28,
       "minutes": 9,
       "depth_gate": "PASS: 28 sources requested in this run, 15+ primary (repo files, CONTRIBUTING guides and AI policies of sharp, Next.js and Astro, GitHub API branch check, open PRs, Wayback CDX); link checks over 4 repositories (sharp 815, lucide 75, Next.js 1,286, Astro 1,709 links), failures triaged; reproduction 404 before, 200 after; PR open, 1 file, +4 -4; elapsed 9 min, under the 10-minute floor written for tool days; content checks met, as on previous Saturdays (research done by the main agent, no scouts: link checks and policy checks)."
+    },
+    {
+      "n": 133,
+      "date": "2026-12-20",
+      "title": "Matasellos 1.1 — maintenance of experiment 114: explains bounces from Microsoft 365 (Exchange Online NDR codes: account blocked for spam, sending limits, internal-only recipients, banned senders and IPs with the right delisting route, external forwarding blocked, unregistered domains), Outlook.com postmaster codes (RP/SC/DY/OU), Yahoo/AOL families (TS deferrals, permanent TSS09, PH content blocks, the 5.7.9 meaning mismatch), Apple iCloud (labels not guessed, requirements and contact), GMX case links and new Gmail codes (page of 2026-12-17); corrects 1.0 on 5.7.509 (Microsoft documents it); says whether a refusal is temporary (wait) or permanent (fix); reads Spanish bounces and asks for the code when it is missing (English/Spanish); 39 tests",
+      "kind": "maintenance",
+      "theme": "email authentication and delivery (bounce codes of Microsoft 365, Outlook.com, Yahoo/AOL, iCloud, GMX and Gmail; temporary vs permanent; Spanish bounces), Sunday maintenance of experiment 114",
+      "repo_url": "https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-133",
+      "demo_url": "https://freyesperales.github.io/dev-experiments-365/experiments/experiment-133/",
+      "mode": "monorepo",
+      "status": "completed",
+      "research_links": 20,
+      "minutes": 15,
+      "depth_check": "pass (15 min, 20 links: 8 fetched and read by the lead agent, 14 primary; 39/39 tests; demo checked headless with Playwright on a local server, all seven demos render)"
     }
   ]
 }
