@@ -1,0 +1,1 @@
+{"name":"precinto","version":"1.0.0","description":"Read the TLS reports (TLS-RPT, RFC 8460) mail providers send you and see whether MTA-STS can go from testing to enforce. Offline, zero dependencies.","bin":{"precinto":"precinto.js"},"scripts":{"test":"node --test test/*.test.js"},"license":"MIT","engines":{"node":">=18"}}

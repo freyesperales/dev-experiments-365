@@ -1,0 +1,4 @@
+version: STSv1
+mode: testing
+mx: *.mailhost.example
+max_age: 604800

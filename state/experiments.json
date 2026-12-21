@@ -1,5 +1,5 @@
 {
-  "last_number": 133,
+  "last_number": 134,
   "entries": [
     {
       "n": 1,
@@ -1322,6 +1322,20 @@
       "research_links": 20,
       "minutes": 15,
       "depth_check": "pass (15 min, 20 links: 8 fetched and read by the lead agent, 14 primary; 39/39 tests; demo checked headless with Playwright on a local server, all seven demos render)"
+    },
+    {
+      "n": 134,
+      "date": "2026-12-21",
+      "title": "Precinto — drop the TLS reports (TLS-RPT, RFC 8460) that Google, Microsoft and other providers email you (.json, .json.gz, gzip twice, .zip or the saved .eml) and paste your mta-sts.txt and MX list: every failure type explained in plain words with its fix (policy fetch error, invalid policy, mta-sts certificate, no STARTTLS, expired, untrusted or mismatched mail server certificates, DANE, generic failures with their reason code), MX not covered by the policy (RFC 8461 wildcard rule), senders still applying an old mode, a bot-check page served instead of the policy, Google's empty sending-mta-ip tolerated, duplicates counted once, and one verdict: can MTA-STS go from testing to enforce? (English/Spanish); 17 tests",
+      "kind": "tool",
+      "theme": "email authentication (reading TLS-RPT reports, RFC 8460; MTA-STS testing to enforce readiness against the policy file and MX list, RFC 8461; Google help page rewritten 2026-12-17)",
+      "repo_url": "https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-134",
+      "demo_url": "https://freyesperales.github.io/dev-experiments-365/experiments/experiment-134/",
+      "mode": "monorepo",
+      "status": "completed",
+      "research_links": 24,
+      "minutes": 13,
+      "depth_check": "pass (13 min, 24 links: 5 fetched and read by the lead agent, 8 primary; 17/17 tests; demo checked headless with Playwright on a local server: four demos render, gzip decoded in the browser, no unfilled text)"
     }
   ]
 }

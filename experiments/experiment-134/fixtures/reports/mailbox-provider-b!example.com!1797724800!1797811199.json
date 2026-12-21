@@ -1,0 +1,31 @@
+{
+  "organization-name": "Mailbox Provider B",
+  "date-range": {
+    "start-datetime": "2026-12-20T00:00:00Z",
+    "end-datetime": "2026-12-20T23:59:59Z"
+  },
+  "contact-info": "tls-reports@mailboxproviderb.example",
+  "report-id": "MailboxProviderB-20",
+  "policies": [
+    {
+      "policy": {
+        "policy-type": "sts",
+        "policy-domain": "example.com",
+        "policy-string": [
+          "version: STSv1",
+          "mode: testing",
+          "mx: *.mailhost.example",
+          "max_age: 604800"
+        ],
+        "mx-host": [
+          "*.mailhost.example"
+        ]
+      },
+      "summary": {
+        "total-successful-session-count": 12,
+        "total-failure-session-count": 0
+      },
+      "failure-details": []
+    }
+  ]
+}

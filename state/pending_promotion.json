@@ -343,5 +343,10 @@
     "n": 133,
     "slug": "matasellos-1-1",
     "hook": "An email bounced from Yahoo, iCloud, Outlook.com or Microsoft 365, maybe in Spanish, and you cannot tell whether it is lost? Paste it into Matasellos 1.1: it says in plain words if you only have to wait (code 4xx) or must fix something (5xx), and what. Runs in your browser; nothing is uploaded."
+  },
+  {
+    "n": 134,
+    "slug": "precinto",
+    "hook": "Google or Microsoft keeps emailing you a .json.gz called \"Report Domain\"? Those are TLS reports. Drop them into Precinto: it says in plain words whether mail to your domain arrives encrypted, what breaks it, and whether MTA-STS can safely go from testing to enforce. Runs in your browser; nothing is uploaded."
   }
 ]
