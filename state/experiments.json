@@ -1,5 +1,5 @@
 {
-  "last_number": 134,
+  "last_number": 135,
   "entries": [
     {
       "n": 1,
@@ -1336,6 +1336,20 @@
       "research_links": 24,
       "minutes": 13,
       "depth_check": "pass (13 min, 24 links: 5 fetched and read by the lead agent, 8 primary; 17/17 tests; demo checked headless with Playwright on a local server: four demos render, gzip decoded in the browser, no unfilled text)"
+    },
+    {
+      "n": 135,
+      "date": "2026-12-22",
+      "title": "Preaviso — which of your Shopify apps stop working in the coming months, when, and what to save before: list each app (who made it, IP restriction, expiring tokens, removal notice, script tags, last activity, permissions) and get the published dates that apply to it (uninstall on 15 January 2027 without an IP allowlist, script tags off on 1 March, non-expiring tokens rejected on 1 April, 180-day pause of store-created apps), the exemptions (own and agency apps), old keys over customers, payments or storefront, the message to send each developer and a calendar file (English/Spanish); 21 tests",
+      "kind": "tool",
+      "theme": "Shopify (installed apps: security deadlines December 2026 to April 2027, IP allowlist, expiring tokens, script tags, idle custom apps)",
+      "repo_url": "https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-135",
+      "demo_url": "https://freyesperales.github.io/dev-experiments-365/experiments/experiment-135/",
+      "mode": "monorepo",
+      "status": "completed",
+      "research_links": 26,
+      "minutes": 12,
+      "depth_check": "pass (12 min, 26 links, 21 primary, 18 of them read directly by the lead agent; 21/21 tests; demo checked headless with Playwright on a local server in both languages at 1100 and 375 px: sample, manual entry, CSV save and reopen, calendar download, no console errors)"
     }
   ]
 }

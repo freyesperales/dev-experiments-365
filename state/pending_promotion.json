@@ -348,5 +348,10 @@
     "n": 134,
     "slug": "precinto",
     "hook": "Google or Microsoft keeps emailing you a .json.gz called \"Report Domain\"? Those are TLS reports. Drop them into Precinto: it says in plain words whether mail to your domain arrives encrypted, what breaks it, and whether MTA-STS can safely go from testing to enforce. Runs in your browser; nothing is uploaded."
+  },
+  {
+    "n": 135,
+    "slug": "preaviso",
+    "hook": "On 15 January 2027 Shopify uninstalls the apps that do not protect the keys to your store. Preaviso tells you which of yours stop working, on what date and what to save before, and writes the message to each developer. Runs in your browser; nothing is uploaded."
   }
 ]
