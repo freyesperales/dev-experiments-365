@@ -1363,7 +1363,7 @@
       "status": "completed",
       "research_links": 22,
       "minutes": 10,
-      "depth_check": "pass (10 min, 22 links, 15 primary; 14 opened by the lead agent; 23/23 tests; demo checked headless with Playwright in both languages at 1100 and 375 px: four samples, live lookups to 10 registries' names, pasted records, typed date, calendar download, no console errors)"
+      "depth_check": "pass (10 min, 22 links, 16 primary; 15 opened by the lead agent; 23/23 tests; demo checked headless with Playwright in both languages at 1100 and 375 px: four samples, live lookups to 10 registries' names, pasted records, typed date, calendar download, no console errors)"
     }
   ]
 }
