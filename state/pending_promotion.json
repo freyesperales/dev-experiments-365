@@ -353,5 +353,10 @@
     "n": 135,
     "slug": "preaviso",
     "hook": "On 15 January 2027 Shopify uninstalls the apps that do not protect the keys to your store. Preaviso tells you which of yours stop working, on what date and what to save before, and writes the message to each developer. Runs in your browser; nothing is uploaded."
+  },
+  {
+    "n": 136,
+    "slug": "vigencia",
+    "hook": "Do you know what day your domain expires, and how many days you would have to get it back? Vigencia reads its public record and puts dates on it: .com, .es and .cl have different rules. It also says whether it is locked against transfers and writes the message for whoever manages it."
   }
 ]

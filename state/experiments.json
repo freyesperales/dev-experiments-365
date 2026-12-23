@@ -1,5 +1,5 @@
 {
-  "last_number": 135,
+  "last_number": 136,
   "entries": [
     {
       "n": 1,
@@ -1350,6 +1350,20 @@
       "research_links": 26,
       "minutes": 12,
       "depth_check": "pass (12 min, 26 links, 21 primary, 18 of them read directly by the lead agent; 21/21 tests; demo checked headless with Playwright on a local server in both languages at 1100 and 375 px: sample, manual entry, CSV save and reopen, calendar download, no console errors)"
+    },
+    {
+      "n": 136,
+      "date": "2026-12-23",
+      "title": "Vigencia — when does your domain expire, what happens the day after, and can someone move it to another company? Type the domain (one request to its registry, RDAP) or paste the WHOIS record (needed for .es and .cl) or just the date: the dates that follow expiry from published rules (.com and other generic endings, .es 5 days, .cl 30 days), registry auto-renewal that hides an unpaid domain, registry and registrar dates compared, suspended, deleted, transfer in progress and transfer lock explained, what no public record can tell, a message for whoever manages the domain and a calendar file (English/Spanish); 23 tests",
+      "kind": "tool",
+      "theme": "web hygiene (domain registration: expiry, redemption and release rules of ICANN, .es and .cl, EPP/RDAP status codes, transfer lock, registry auto-renewal)",
+      "repo_url": "https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-136",
+      "demo_url": "https://freyesperales.github.io/dev-experiments-365/experiments/experiment-136/",
+      "mode": "monorepo",
+      "status": "completed",
+      "research_links": 22,
+      "minutes": 10,
+      "depth_check": "pass (10 min, 22 links, 15 primary; 14 opened by the lead agent; 23/23 tests; demo checked headless with Playwright in both languages at 1100 and 375 px: four samples, live lookups to 10 registries' names, pasted records, typed date, calendar download, no console errors)"
     }
   ]
 }

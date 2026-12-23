@@ -1,0 +1,1 @@
+{"name":"vigencia","version":"1.0.0","description":"When your domain expires, what happens the day after, and whether it is locked against transfers. Reads RDAP or pasted WHOIS. Zero dependencies.","bin":{"vigencia":"vigencia.js"},"scripts":{"test":"node --test test/*.test.js"},"license":"MIT","engines":{"node":">=18"}}
