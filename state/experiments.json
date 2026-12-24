@@ -1,5 +1,5 @@
 {
-  "last_number": 136,
+  "last_number": 137,
   "entries": [
     {
       "n": 1,
@@ -1364,6 +1364,20 @@
       "research_links": 22,
       "minutes": 10,
       "depth_check": "pass (10 min, 22 links, 16 primary; 15 opened by the lead agent; 23/23 tests; demo checked headless with Playwright in both languages at 1100 and 375 px: four samples, live lookups to 10 registries' names, pasted records, typed date, calendar download, no console errors)"
+    },
+    {
+      "n": 137,
+      "date": "2026-12-24",
+      "title": "Confidente — what would your chatbot give away if someone got it to talk? Paste its instructions and its tools (OpenAI, Anthropic, Gemini, MCP or OpenAPI JSON) before you publish it: keys, passwords, internal prices and personal data a customer could read, rules that are only a request (staff claims, secret words, discount limits, other customers' data), what it may say in your name, and tools that need a real check or approval; questions for whoever built it, harmless trials and a copy without the data (English/Spanish); 25 tests",
+      "kind": "tool",
+      "theme": "AI agents (chatbot system prompts and tool definitions before publishing: hidden context exposure, excessive agency, authorization outside the model; OWASP LLM 2026)",
+      "repo_url": "https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-137",
+      "demo_url": "https://freyesperales.github.io/dev-experiments-365/experiments/experiment-137/",
+      "mode": "monorepo",
+      "status": "completed",
+      "research_links": 34,
+      "minutes": 11,
+      "depth_check": "pass (11 min, 34 links, 18 primary; 21 opened by the lead agent; 25/25 tests; demo checked headless with Playwright in both languages at 1100 and 375 px, light and dark: three examples, errors, copy, no console errors, no network requests)"
     }
   ]
 }

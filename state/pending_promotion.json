@@ -358,5 +358,10 @@
     "n": 136,
     "slug": "vigencia",
     "hook": "Do you know what day your domain expires, and how many days you would have to get it back? Vigencia reads its public record and puts dates on it: .com, .es and .cl have different rules. It also says whether it is locked against transfers and writes the message for whoever manages it."
+  },
+  {
+    "n": 137,
+    "slug": "confidente",
+    "hook": "Your chatbot's instructions are not a secret: assume a customer can read them. Confidente shows what they would find (keys, margins, discount codes), which rules nothing enforces and which actions need approval, and writes the questions for whoever built it. Runs in your browser; nothing is uploaded."
   }
 ]

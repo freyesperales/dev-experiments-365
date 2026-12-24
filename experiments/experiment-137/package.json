@@ -1,0 +1,1 @@
+{"name":"confidente","version":"1.0.0","description":"Read your chatbot's instructions and tools as if a customer could read them too, before you publish it. Zero dependencies, nothing is uploaded.","bin":{"confidente":"confidente.js"},"scripts":{"test":"node --test test/*.test.js"},"license":"MIT","engines":{"node":">=18"}}
