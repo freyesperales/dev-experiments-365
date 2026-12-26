@@ -1,0 +1,27 @@
+# Reproduction log - experiment 138 (2026-12-26T17:56:52Z)
+
+## Links
+404 https://dotenvx.com/docs/features/prebuild
+200 https://dotenvx.com/docs/cli/protect/?utm_source=github&utm_medium=readme&utm_campaign=motdotla-dotenv&utm_content=docs-protect
+
+## Before: README command, @dotenvx/dotenvx 2.38.2 (npm latest; same version https://dotenvx.sh installs), folder with a plaintext .env
+$ dotenvx prebuild
+⚠ [DEPRECATED] dotenvx prebuild. fix: run [dotenvx protect --docker]
+☠ .env not encrypted/dockerignored. fix: [dotenvx encrypt -f .env] or [dotenvx gitignore --pattern .env]
+exit 1
+
+## After, same folder
+$ dotenvx protect --docker
+☠ .env not encrypted/dockerignored. fix: [dotenvx encrypt -f .env] or [dotenvx gitignore --pattern .env]
+exit 1
+
+## After, .env listed in .dockerignore
+$ dotenvx protect --docker
+▣ encrypted/dockerignored (1)
+exit 0
+
+Not tested: a real docker build (Docker is not installed on this PC).
+
+## undici (prepared, not sent): in-page anchor check of README.md and docs/docs/index.md
+before: 10 links to Dispatcher.md#parameter-*options, anchors that do not exist in the page GitHub renders
+after undici-anchors.patch: 0

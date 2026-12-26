@@ -363,5 +363,10 @@
     "n": 137,
     "slug": "confidente",
     "hook": "Your chatbot's instructions are not a secret: assume a customer can read them. Confidente shows what they would find (keys, margins, discount codes), which rules nothing enforces and which actions need approval, and writes the questions for whoever built it. Runs in your browser; nothing is uploaded."
+  },
+  {
+    "n": 138,
+    "slug": "dotenv-docker-protect",
+    "hook": "Is your .env inside your Docker image? dotenv's README explained how to prevent it with a dead link and a deprecated command. We sent the fix, and here is the two-line version for your own site."
   }
 ]

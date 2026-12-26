@@ -1,0 +1,34 @@
+From f9617244d61e8002b3b86e09782f0629e8ff5da5 Mon Sep 17 00:00:00 2001
+From: Francisco Reyes <21211939+freyesperales@users.noreply.github.com>
+Date: Sat, 26 Dec 2026 18:57:11 +0100
+Subject: [PATCH] docs: use dotenvx protect --docker in the Docker FAQ
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ README.md | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/README.md b/README.md
+index 8ec38d9..0230850 100644
+--- a/README.md
++++ b/README.md
+@@ -506,14 +506,14 @@ require('dotenv').config({ override: true })
+ </details>
+ <details><summary>How can I prevent committing my `.env` file to a Docker build?</summary><br/>
+ 
+-Use the [docker prebuild hook](https://dotenvx.com/docs/features/prebuild?utm_source=github&utm_medium=readme&utm_campaign=motdotla-dotenv&utm_content=docs-prebuild).
++Use [`dotenvx protect --docker`](https://dotenvx.com/docs/cli/protect/?utm_source=github&utm_medium=readme&utm_campaign=motdotla-dotenv&utm_content=docs-protect).
+ 
+ ```bash
+ # Dockerfile
+ ...
+ RUN curl -fsS https://dotenvx.sh/ | sh
+ ...
+-RUN dotenvx prebuild
++RUN dotenvx protect --docker
+ CMD ["dotenvx", "run", "--", "node", "index.js"]
+ ```
+ 
+-- 
+2.56.1.windows.2
+

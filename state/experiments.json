@@ -1,5 +1,5 @@
 {
-  "last_number": 137,
+  "last_number": 138,
   "entries": [
     {
       "n": 1,
@@ -1378,6 +1378,21 @@
       "research_links": 34,
       "minutes": 11,
       "depth_check": "pass (11 min, 34 links, 18 primary; 21 opened by the lead agent; 25/25 tests; demo checked headless with Playwright in both languages at 1100 and 375 px, light and dark: three examples, errors, copy, no console errors, no network requests)"
+    },
+    {
+      "n": 138,
+      "date": "2026-12-26",
+      "title": "Saturday OSS — dotenv README: the answer on keeping .env out of a Docker build linked to a 404 page and ran dotenvx prebuild, deprecated since dotenvx 2.29.0; now dotenvx protect --docker, both commands run against the published 2.38.2; PR motdotla/dotenv#1107. Ten dead anchors in undici's docs fixed in a patch but not sent (Node.js policy: no PRs opened by automated tooling); Astro, Drizzle, Vite, Vitest and jsdom checked and dropped",
+      "kind": "oss-contribution",
+      "theme": "open-source contribution (docs, dotenv, secrets in Docker images)",
+      "repo_url": "https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-138",
+      "demo_url": null,
+      "pr_url": "https://github.com/motdotla/dotenv/pull/1107",
+      "mode": "monorepo",
+      "status": "completed",
+      "research_links": 24,
+      "minutes": 18,
+      "depth_check": "pass (18 min, 24 links, 13+ primary; research by the main agent, no scouts; link 404 before and 200 after; old and new command run on fixtures; no demo: documentation change; docker build not run)"
     }
   ]
 }
