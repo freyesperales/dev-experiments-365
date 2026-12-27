@@ -368,5 +368,10 @@
     "n": 138,
     "slug": "dotenv-docker-protect",
     "hook": "Is your .env inside your Docker image? dotenv's README explained how to prevent it with a dead link and a deprecated command. We sent the fix, and here is the two-line version for your own site."
+  },
+  {
+    "n": 139,
+    "slug": "timbre-1.1",
+    "hook": "Do you run your own n8n? On 23 December it fixed five high-severity flaws, and pulling \"latest\" now moves you to n8n 3 with no way back. Type your version: which holes it has, which work without an account, and the exact version to install."
   }
 ]

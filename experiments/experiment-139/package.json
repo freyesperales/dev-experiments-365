@@ -1,0 +1,16 @@
+{
+  "name": "timbre",
+  "version": "1.1.0",
+  "description": "Paste the JSON of an n8n workflow and see who can start it (webhooks, forms, chats, MCP servers without a password), what a stranger can reach from each door (commands, your data, an AI agent and its tools), keys written in plain text and what travels with the file when you share it. Checks your n8n version against every advisory n8n has published and lists the nodes n8n 3 removed. Offline, zero dependencies.",
+  "bin": {
+    "timbre": "timbre.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "advisories": "node build-advisories.js"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

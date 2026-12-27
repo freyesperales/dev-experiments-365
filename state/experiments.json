@@ -1,5 +1,5 @@
 {
-  "last_number": 138,
+  "last_number": 139,
   "entries": [
     {
       "n": 1,
@@ -1393,6 +1393,20 @@
       "research_links": 24,
       "minutes": 18,
       "depth_check": "pass (18 min, 24 links, 13+ primary; research by the main agent, no scouts; link 404 before and 200 after; old and new command run on fixtures; no demo: documentation change; docker build not run)"
+    },
+    {
+      "n": 139,
+      "date": "2026-12-27",
+      "title": "Timbre 1.1 — maintenance: your n8n version checked against all 266 published advisories (1.0 used nine and called 2.49.9 safe; it has 13 flaws), sorted by who can use them and by the nodes in your workflow, the fixed version in your own release line, and the nodes n8n 3 removed",
+      "kind": "maintenance",
+      "theme": "AI agents and automation (n8n version and advisories, one-way move to n8n 3, end of 1.x support), Sunday maintenance of experiment 117",
+      "repo_url": "https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-139",
+      "demo_url": "https://freyesperales.github.io/dev-experiments-365/experiments/experiment-139/",
+      "mode": "monorepo",
+      "status": "completed",
+      "research_links": 17,
+      "minutes": 10,
+      "depth_check": "pass (10 min, 17 links, 14 primary; research by the main agent, no scouts; 39/39 tests; demo run headless on desktop and mobile widths with no console errors)"
     }
   ]
 }

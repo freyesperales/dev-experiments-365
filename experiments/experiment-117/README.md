@@ -1,5 +1,7 @@
 # Timbre
 
+> **Use [Timbre 1.1](../experiment-139/) instead.** This version compares n8n with only nine advisories and calls versions such as 2.49.9 "not affected" when they are.
+
 An n8n workflow has doors: a webhook, a form, a chat, an MCP server, an inbox. Paste the workflow's JSON and see who can ring each one, and what a stranger reaches once inside: a command on your server, your data, an AI agent and its tools.
 
 En español: pega el JSON de un flujo de n8n y mira quién puede iniciar cada disparador (webhook, formulario, chat, servidor MCP, casilla de correo) y hasta dónde llega un desconocido: comandos, tus datos, un agente de IA y sus herramientas.
