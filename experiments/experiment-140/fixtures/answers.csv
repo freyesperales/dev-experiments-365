@@ -1,0 +1,3 @@
+sender,kind,outside,oauth,ip
+billing@example.com,app,yes,no,yes
+scanner@example.com,device,no,unknown,no

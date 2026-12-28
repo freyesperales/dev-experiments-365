@@ -1,0 +1,4 @@
+"Sender address","Domain","Authentication Protocol","TLS 1.0","TLS 1.1","TLS 1.2","Messages sent"
+"billing@example.com","example.com","TlsAuthLogin","0","0","100","1,240"
+"scanner@example.com","example.com","TlsAuthLogin","100","0","0","318"
+"crm@example.com","example.com","XOAUTH2","0","0","100","2,051"

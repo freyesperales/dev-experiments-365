@@ -373,5 +373,10 @@
     "n": 139,
     "slug": "timbre-1.1",
     "hook": "Do you run your own n8n? On 23 December it fixed five high-severity flaws, and pulling \"latest\" now moves you to n8n 3 with no way back. Type your version: which holes it has, which work without an account, and the exact version to install."
+  },
+  {
+    "n": 140,
+    "slug": "apagon",
+    "hook": "Does your scanner or billing program email through Microsoft 365 with a password? Microsoft starts switching that off at the end of January 2027. Paste the report: what stops, which way out fits each one, and the message to send to the maker."
   }
 ]

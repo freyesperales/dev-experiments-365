@@ -1,0 +1,1 @@
+{"name":"apagon","version":"1.0.0","description":"What stops sending email when Microsoft 365 switches off SMTP AUTH passwords, and which way out fits each device, program or website. Offline, zero dependencies.","bin":{"apagon":"apagon.js"},"scripts":{"test":"node --test test/*.test.js"},"license":"MIT","engines":{"node":">=18"}}

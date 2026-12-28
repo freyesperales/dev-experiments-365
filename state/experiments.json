@@ -1,5 +1,5 @@
 {
-  "last_number": 139,
+  "last_number": 140,
   "entries": [
     {
       "n": 1,
@@ -1407,6 +1407,20 @@
       "research_links": 17,
       "minutes": 10,
       "depth_check": "pass (10 min, 17 links, 14 primary; research by the main agent, no scouts; 39/39 tests; demo run headless on desktop and mobile widths with no console errors)"
+    },
+    {
+      "n": 140,
+      "date": "2026-12-28",
+      "title": "Apagón — what stops sending email when Microsoft 365 switches off SMTP AUTH passwords (from the end of January 2027), and the way out for each scanner, program or website: paste the Exchange report, a list of mailboxes or mail settings; OAuth, High Volume Email, relay or sending service, what is ruled out and why, and the exemption in batches of 10",
+      "kind": "tool",
+      "theme": "email authentication (Exchange Online SMTP AUTH Basic authentication switch-off, exemption to 2027-03-31, choice between OAuth, High Volume Email, SMTP relay and a sending service)",
+      "repo_url": "https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-140",
+      "demo_url": "https://freyesperales.github.io/dev-experiments-365/experiments/experiment-140/",
+      "mode": "monorepo",
+      "status": "completed",
+      "research_links": 30,
+      "minutes": 12,
+      "depth_check": "pass (12 min, 30 links, 15+ primary; 3 scouts plus lead verification; 23/23 tests; demo run headless on desktop and mobile widths, no console errors, no network requests; no real report export available to test)"
     }
   ]
 }
