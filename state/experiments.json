@@ -1,5 +1,5 @@
 {
-  "last_number": 140,
+  "last_number": 141,
   "entries": [
     {
       "n": 1,
@@ -1421,6 +1421,20 @@
       "research_links": 30,
       "minutes": 12,
       "depth_check": "pass (12 min, 30 links, 15+ primary; 3 scouts plus lead verification; 23/23 tests; demo run headless on desktop and mobile widths, no console errors, no network requests; no real report export available to test)"
+    },
+    {
+      "n": 141,
+      "date": "2026-12-29",
+      "title": "Piloto — do your WordPress automatic updates really run? Paste the Site Health info and the update lines of wp-config.php: what updates by itself (security releases, new versions, plugins, theme), what stops it (forbidden file changes, updater off, FTP credentials, a code repository, a stopped clock, a failed update, old PHP), how to fix it and the message for whoever looks after the site",
+      "kind": "tool",
+      "theme": "CMS: WordPress (ISO week 53, odd) — automatic updates that silently do not run: wp-config.php constants and filters, Site Health export, version control and FTP blocks (ticket 27814, .git file in 7.2), WP-Cron, failed updates and PHP minimum",
+      "repo_url": "https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-141",
+      "demo_url": "https://freyesperales.github.io/dev-experiments-365/experiments/experiment-141/",
+      "mode": "monorepo",
+      "status": "completed",
+      "research_links": 27,
+      "minutes": 19,
+      "depth_check": "pass (19 min, 27 links, 14 primary sources; 3 scouts plus lead verification; 28/28 tests; checked against a real WordPress 7.2 run locally, which exposed and fixed a false 'should run'; demo run headless on desktop and mobile widths, no console errors, no network requests)"
     }
   ]
 }

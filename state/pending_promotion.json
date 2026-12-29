@@ -378,5 +378,10 @@
     "n": 140,
     "slug": "apagon",
     "hook": "Does your scanner or billing program email through Microsoft 365 with a password? Microsoft starts switching that off at the end of January 2027. Paste the report: what stops, which way out fits each one, and the message to send to the maker."
+  },
+  {
+    "n": 141,
+    "slug": "piloto",
+    "hook": "Your WordPress says \"auto-updates enabled\". Is anything really being updated? Until 7.2 the screen promised updates that could never happen. Paste your Site Health info: what updates by itself, what stops it and how to fix it."
   }
 ]

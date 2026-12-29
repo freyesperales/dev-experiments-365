@@ -1,0 +1,1 @@
+{"name":"piloto","version":"1.0.0","description":"Do your WordPress automatic updates really run? Reads wp-config.php lines, Site Health info and WP-CLI output, and names what blocks them. Offline, zero dependencies.","bin":{"piloto":"piloto.js"},"scripts":{"test":"node --test test/*.test.js"},"license":"MIT","engines":{"node":">=18"}}

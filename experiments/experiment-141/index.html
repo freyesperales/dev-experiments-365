@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- This policy is the proof that nothing leaves the page: connect-src 'none' blocks every network request from scripts. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Piloto — do your WordPress automatic updates really run?</title>
+<meta name="description" content="Your WordPress says auto-updates are enabled. Paste a few lines of wp-config.php or the Site Health info and see what really updates by itself, what blocks it and how to fix it. Runs in your browser; nothing is uploaded.">
+<style>
+  :root { --bg:#eef1f6; --card:#fff; --ink:#161c2b; --soft:#525c72; --line:#cfd6e3; --accent:#0b5d7a; --stop:#b3261e; --stop-bg:#fdeceb; --check:#8a5300; --check-bg:#fdf1da; --on:#1f6b3a; --on-bg:#e6f4ea; --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#10141d; --card:#191f2b; --ink:#e8ecf5; --soft:#a4aec3; --line:#313a4c; --accent:#7fd0ea; --stop:#ff9a92; --stop-bg:#3a1715; --check:#f2c268; --check-bg:#38290d; --on:#8fd6a5; --on-bg:#15301f; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 880px; margin: 0 auto; padding: 28px 16px 56px; }
+  header { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; letter-spacing: -0.02em; color: var(--accent); }
+  h2 { font-size: 1.15rem; margin: 30px 0 10px; }
+  .hook { margin: 0 0 18px; color: var(--soft); max-width: 66ch; }
+  button, select { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; }
+  button { cursor: pointer; }
+  button:hover, select:hover { border-color: var(--accent); }
+  :is(button, select, textarea):focus-visible, .pick:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .lang { display:flex; gap:6px; flex:none; }
+  .inputs { display:grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .inputs label, .q label { display:block; font-weight: 600; }
+  .inputs small { display:block; color: var(--soft); font-size: .87rem; margin: 2px 0 6px; min-height: 4.6em; }
+  textarea { width: 100%; min-height: 150px; font: .86rem/1.45 var(--mono); color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px; resize: vertical; }
+  textarea.over { border-color: var(--accent); }
+  .pick { position:relative; display:inline-block; border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 7px 12px; cursor: pointer; font-weight: 600; }
+  .pick input { position:absolute; width:1px; height:1px; opacity:0; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin: 12px 0; }
+  .row small, .private, .facts { color: var(--soft); font-size: .9rem; }
+  .private { margin: 10px 0 0; }
+  .verdict { margin-top: 22px; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); }
+  .verdict strong { font-size: 1.35rem; display:block; } .verdict p { margin: 4px 0 0; }
+  .verdict.off { border-color: var(--stop); background: var(--stop-bg); } .verdict.off strong { color: var(--stop); }
+  .verdict.check { border-color: var(--check); background: var(--check-bg); } .verdict.check strong { color: var(--check); }
+  .verdict.on { border-color: var(--on); background: var(--on-bg); } .verdict.on strong { color: var(--on); }
+  .item { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 14px 16px; margin: 12px 0; }
+  .top { display:flex; flex-wrap:wrap; gap: 4px 12px; align-items: center; }
+  .switch { flex:none; width: 34px; height: 19px; border-radius: 10px; background: var(--soft); position: relative; }
+  .switch::after { content:""; position:absolute; top:3px; left:3px; width:13px; height:13px; border-radius:50%; background: var(--card); }
+  .on .switch { background: var(--on); } .on .switch::after { left: 18px; }
+  .off .switch { background: var(--stop); } .check .switch { background: var(--check); } .check .switch::after { left: 10px; }
+  .name { font-weight: 650; overflow-wrap: anywhere; }
+  .state { font-size: .8rem; font-weight: 700; } .off .state { color: var(--stop); } .check .state { color: var(--check); } .on .state { color: var(--on); }
+  .q { display:grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; margin: 12px 0; padding: 12px; background: var(--bg); border-radius: 8px; }
+  .q label { font-size: .88rem; } .q select { width: 100%; margin-top: 3px; padding: 6px 8px; } .q .need { border-color: var(--check); border-width: 2px; }
+  .warn { color: var(--check); margin: 8px 0 0; }
+  .way { margin: 12px 0 0; } .way b { display:block; font-size: 1.05rem; } .way p { margin: 2px 0 0; }
+  ol { margin: 8px 0 0; padding-left: 22px; } li { margin: 5px 0; overflow-wrap: anywhere; }
+  .out { color: var(--soft); font-size: .9rem; margin: 8px 0 0; }
+  .batch { display:flex; gap:10px; align-items:flex-start; margin: 8px 0; }
+  pre { flex:1; margin:0; white-space: pre-wrap; overflow-wrap: anywhere; font: .86rem/1.5 var(--mono); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; }
+  a { color: var(--accent); overflow-wrap: anywhere; }
+  footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--soft); font-size: .88rem; }
+  .hidden { display:none; }
+  @media (max-width: 640px) { .inputs, .q { grid-template-columns: 1fr; } .inputs small { min-height: 0; } .batch { flex-direction: column; } .batch pre { width: 100%; } }
+  ul.notes { padding-left: 20px; } .item p { margin: 6px 0 0; } .item .fix { border-left: 3px solid var(--accent); padding-left: 10px; }
+  .grid { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; } .grid .item { margin: 0; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>Piloto</h1><p class="hook" id="hook"></p></div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="lang-en" aria-pressed="true">English</button>
+      <button type="button" id="lang-es" aria-pressed="false">Español</button>
+    </div>
+  </header>
+  <div class="inputs">
+    <div>
+      <label for="site" id="site-label"></label><small id="site-help"></small>
+      <textarea id="site" spellcheck="false" placeholder="### wp-core ###&#10;version: 7.1.2&#10;..."></textarea>
+    </div>
+    <div>
+      <label for="config" id="config-label"></label><small id="config-help"></small>
+      <textarea id="config" spellcheck="false" placeholder="define( 'WP_AUTO_UPDATE_CORE', 'minor' );&#10;define( 'DISABLE_WP_CRON', true );"></textarea>
+    </div>
+  </div>
+  <div class="row">
+    <small id="try"></small>
+    <button type="button" data-sample="agency" id="s-agency"></button>
+    <button type="button" data-sample="git" id="s-git"></button>
+    <button type="button" data-sample="healthy" id="s-healthy"></button>
+    <button type="button" id="clear"></button>
+  </div>
+  <p class="private" id="private"></p>
+  <section id="out" class="hidden"></section>
+  <footer>
+    <p id="limits"></p>
+    <p>Daily Security Lab · Experiment 141 of <a href="https://github.com/freyesperales/dev-experiments-365">dev-experiments-365</a> — built by an AI agent directed by Francisco Reyes (farp.dev) · <a href="https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-141">code, tests and sources</a></p>
+  </footer>
+</main>
+<script src="versions.js"></script>
+<script src="piloto.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

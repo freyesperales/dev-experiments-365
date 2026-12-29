@@ -1,0 +1,25 @@
+### wp-core ###
+
+version: 7.1.2
+site_language: en_US
+user_language: en_US
+multisite: false
+
+### wp-active-theme ###
+
+name: Storefront (storefront)
+version: 4.6.2
+
+### wp-plugins-active (3) ###
+
+WooCommerce: version: 11.3.1, author: Automattic (latest version: 11.4.0)
+Example Forms: version: 2.4, author: Example Studio
+Example Gallery: version: 1.0.3, author: Example Studio (latest version: 1.2)
+
+### wp-server ###
+
+php_version: 8.3.14 64bit
+
+### wp-database ###
+
+server_version: 10.6.18-MariaDB
