@@ -1,5 +1,5 @@
 {
-  "last_number": 141,
+  "last_number": 142,
   "entries": [
     {
       "n": 1,
@@ -1435,6 +1435,20 @@
       "research_links": 27,
       "minutes": 19,
       "depth_check": "pass (19 min, 27 links, 14 primary sources; 3 scouts plus lead verification; 28/28 tests; checked against a real WordPress 7.2 run locally, which exposed and fixed a false 'should run'; demo run headless on desktop and mobile widths, no console errors, no network requests)"
+    },
+    {
+      "n": 142,
+      "date": "2026-12-30",
+      "title": "Vitrina — could one customer see another one's account, cart or address? Paste the response headers of your account, cart or checkout page (or a HAR file): whether a shared cache kept a copy, whether it hands out a session, what invites it to happen, what to empty and exclude, and the message for whoever runs the site",
+      "kind": "tool",
+      "theme": "web hygiene (personal pages kept in shared caches: Cache-Control, CDN and LiteSpeed cache headers, sessions inside stored copies, CVE-2026-93389 and LiteSpeed Cache 7.9.6)",
+      "repo_url": "https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-142",
+      "demo_url": "https://freyesperales.github.io/dev-experiments-365/experiments/experiment-142/",
+      "mode": "monorepo",
+      "status": "completed",
+      "research_links": 30,
+      "minutes": 21,
+      "depth_check": "pass (21 min, 30 links, 28 opened and 2 seen only as search results; research by the lead agent because agents could only run in the background; 27/27 tests; headers captured from a real WooCommerce 11.4.2 run locally; demo run headless on desktop and mobile widths, no console errors, no outside requests)"
     }
   ]
 }

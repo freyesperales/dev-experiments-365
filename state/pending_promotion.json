@@ -383,5 +383,10 @@
     "n": 141,
     "slug": "piloto",
     "hook": "Your WordPress says \"auto-updates enabled\". Is anything really being updated? Until 7.2 the screen promised updates that could never happen. Paste your Site Health info: what updates by itself, what stops it and how to fix it."
+  },
+  {
+    "n": 142,
+    "slug": "vitrina",
+    "hook": "Could one customer of your shop see another one's cart or address? It happens when a cache keeps a personal page. Paste the headers of your account or cart page: whether there is a shared copy, what to empty and what to exclude."
   }
 ]

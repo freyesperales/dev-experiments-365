@@ -1,0 +1,35 @@
+{
+ "about": "Response headers of WooCommerce 11.4.2 on WordPress 7.2, run locally with WordPress Playground on 2026-12-30, no cache in front. Token values removed.",
+ "pages": [
+  {
+   "path": "/my-account/ (guest with a cart)",
+   "type": "account",
+   "expected": "ok",
+   "headers": "HTTP/1.1 200 OK\ncontent-type: text/html; charset=UTF-8\nexpires: Wed, 11 Jan 1984 05:00:00 GMT\ncache-control: no-cache, must-revalidate, max-age=0, private"
+  },
+  {
+   "path": "/cart/ (guest)",
+   "type": "cart",
+   "expected": "ok",
+   "headers": "HTTP/1.1 200 OK\ncontent-type: text/html; charset=UTF-8\nexpires: Wed, 11 Jan 1984 05:00:00 GMT\ncache-control: no-cache, must-revalidate, max-age=0, private"
+  },
+  {
+   "path": "/checkout/ (guest)",
+   "type": "checkout",
+   "expected": "ok",
+   "headers": "HTTP/1.1 200 OK\ncontent-type: text/html; charset=UTF-8\nexpires: Wed, 11 Jan 1984 05:00:00 GMT\ncache-control: no-cache, must-revalidate, max-age=0, private"
+  },
+  {
+   "path": "/wp-json/wc/store/v1/cart (guest)",
+   "type": "api",
+   "expected": "ok",
+   "headers": "HTTP/1.1 200 OK\ncontent-type: application/json; charset=UTF-8\ncache-control: no-store\ncart-token: removed\nvary: Origin"
+  },
+  {
+   "path": "/my-account/ (signed in)",
+   "type": "account",
+   "expected": "ok",
+   "headers": "HTTP/1.1 200 OK\nexpires: Wed, 11 Jan 1984 05:00:00 GMT\ncache-control: no-cache, must-revalidate, max-age=0, no-store, private\ncontent-type: text/html; charset=UTF-8"
+  }
+ ]
+}

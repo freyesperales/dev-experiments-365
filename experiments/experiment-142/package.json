@@ -1,0 +1,1 @@
+{"name":"vitrina","version":"1.0.0","description":"Is a page meant for one customer kept in a shared cache? Reads response headers or a HAR file. Offline, zero dependencies.","bin":{"vitrina":"vitrina.js"},"scripts":{"test":"node --test test/*.test.js"},"license":"MIT","engines":{"node":">=18"}}
