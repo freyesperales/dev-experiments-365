@@ -388,5 +388,10 @@
     "n": 142,
     "slug": "vitrina",
     "hook": "Could one customer of your shop see another one's cart or address? It happens when a cache keeps a personal page. Paste the headers of your account or cart page: whether there is a shared copy, what to empty and what to exclude."
+  },
+  {
+    "n": 143,
+    "slug": "mirilla",
+    "hook": "An extension that reads every page also reads your AI chats, your mail and your bank. Open your browser's settings file and see which ones can, which appear in published reports, and what to do with each."
   }
 ]

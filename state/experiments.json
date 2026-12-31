@@ -1,5 +1,5 @@
 {
-  "last_number": 142,
+  "last_number": 143,
   "entries": [
     {
       "n": 1,
@@ -1449,6 +1449,20 @@
       "research_links": 30,
       "minutes": 21,
       "depth_check": "pass (21 min, 30 links, 28 opened and 2 seen only as search results; research by the lead agent because agents could only run in the background; 27/27 tests; headers captured from a real WooCommerce 11.4.2 run locally; demo run headless on desktop and mobile widths, no console errors, no outside requests)"
+    },
+    {
+      "n": 143,
+      "date": "2026-12-31",
+      "title": "Mirilla — which of your browser extensions can read your AI chats, your mail and your bank? Open the settings file of Chrome, Edge or Brave: who reads what and whether always or only on click, 79 IDs from published reports (fake AI assistants, VPNs that collected chats), silent permissions, updates waiting for more access, the steps in order, a message for the team and the ExtensionSettings rule (English/Spanish); browser demo + zero-dep Node CLI",
+      "kind": "tool",
+      "theme": "AI agents (browser extensions that read AI chats: site access, withheld permissions, reported IDs, header-stripping rules, ExtensionSettings policy; SecurityScorecard study of 2026-12-17)",
+      "repo_url": "https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-143",
+      "demo_url": "https://freyesperales.github.io/dev-experiments-365/experiments/experiment-143/",
+      "mode": "monorepo",
+      "status": "completed",
+      "research_links": 25,
+      "minutes": 13,
+      "depth_check": "pass (13 min, 25 links, 22 opened and 3 seen only as search results; research by the lead agent because agents could only run in the background; 27/27 tests; settings files captured from a real Edge 159 with an empty profile; demo run headless on desktop and mobile widths, no console errors and no outside requests from the page)"
     }
   ]
 }

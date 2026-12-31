@@ -1,0 +1,205 @@
+{
+ "_note": "Real Edge 159 settings file (empty temporary profile, headless): four harmless test extensions set to every site, on click, one site and switched off from edge://extensions. Paths shortened.",
+ "extensions": {
+  "settings": {
+   "dknkofncdphmpkjhapoanaliananbjlp": {
+    "account_extension_type": 0,
+    "active_permissions": {
+     "api": [
+      "storage"
+     ],
+     "explicit_host": [
+      "<all_urls>"
+     ],
+     "manifest_permissions": [],
+     "scriptable_host": [
+      "<all_urls>"
+     ]
+    },
+    "commands": {},
+    "content_settings": [],
+    "creation_flags": 38,
+    "disable_reasons": [],
+    "first_install_time": "13443187881178610",
+    "from_webstore": false,
+    "granted_permissions": {
+     "api": [
+      "storage"
+     ],
+     "explicit_host": [
+      "<all_urls>"
+     ],
+     "manifest_permissions": [],
+     "scriptable_host": [
+      "<all_urls>"
+     ]
+    },
+    "incognito_content_settings": [],
+    "incognito_preferences": {},
+    "is_new_extension_install": true,
+    "last_update_time": "13443187881178610",
+    "location": 8,
+    "newAllowFileAccess": true,
+    "path": "x_onesite",
+    "preferences": {},
+    "regular_only_preferences": {},
+    "runtime_granted_permissions": {
+     "api": [],
+     "explicit_host": [
+      "https://chatgpt.com/*"
+     ],
+     "manifest_permissions": [],
+     "scriptable_host": [
+      "https://chatgpt.com/*"
+     ]
+    },
+    "was_installed_by_default": false,
+    "was_installed_by_oem": false,
+    "withholding_permissions": true
+   },
+   "fcmimokahbikmfgicbhlojdmmiakkenh": {
+    "account_extension_type": 0,
+    "active_permissions": {
+     "api": [
+      "storage"
+     ],
+     "explicit_host": [
+      "<all_urls>"
+     ],
+     "manifest_permissions": [],
+     "scriptable_host": [
+      "<all_urls>"
+     ]
+    },
+    "commands": {},
+    "content_settings": [],
+    "creation_flags": 38,
+    "disable_reasons": [],
+    "first_install_time": "13443187881177949",
+    "from_webstore": false,
+    "granted_permissions": {
+     "api": [
+      "storage"
+     ],
+     "explicit_host": [
+      "<all_urls>"
+     ],
+     "manifest_permissions": [],
+     "scriptable_host": [
+      "<all_urls>"
+     ]
+    },
+    "incognito_content_settings": [],
+    "incognito_preferences": {},
+    "is_new_extension_install": true,
+    "last_update_time": "13443187881177949",
+    "location": 8,
+    "newAllowFileAccess": true,
+    "path": "x_always",
+    "preferences": {},
+    "regular_only_preferences": {},
+    "was_installed_by_default": false,
+    "was_installed_by_oem": false,
+    "withholding_permissions": false
+   },
+   "ogplcickidccgpccgfpengjfamonbbaa": {
+    "account_extension_type": 0,
+    "active_permissions": {
+     "api": [
+      "storage"
+     ],
+     "explicit_host": [
+      "<all_urls>"
+     ],
+     "manifest_permissions": [],
+     "scriptable_host": [
+      "<all_urls>"
+     ]
+    },
+    "commands": {},
+    "content_settings": [],
+    "creation_flags": 38,
+    "disable_reasons": [
+     1
+    ],
+    "first_install_time": "13443187881179410",
+    "from_webstore": false,
+    "granted_permissions": {
+     "api": [
+      "storage"
+     ],
+     "explicit_host": [
+      "<all_urls>"
+     ],
+     "manifest_permissions": [],
+     "scriptable_host": [
+      "<all_urls>"
+     ]
+    },
+    "incognito_content_settings": [],
+    "incognito_preferences": {},
+    "is_new_extension_install": true,
+    "last_update_time": "13443187881179410",
+    "location": 8,
+    "newAllowFileAccess": true,
+    "path": "x_switchedoff",
+    "preferences": {},
+    "regular_only_preferences": {},
+    "was_installed_by_default": false,
+    "was_installed_by_oem": false,
+    "withholding_permissions": false
+   },
+   "okefjcagmmfnmppjehhacoiipfphhein": {
+    "account_extension_type": 0,
+    "active_permissions": {
+     "api": [
+      "storage"
+     ],
+     "explicit_host": [
+      "<all_urls>"
+     ],
+     "manifest_permissions": [],
+     "scriptable_host": [
+      "<all_urls>"
+     ]
+    },
+    "commands": {},
+    "content_settings": [],
+    "creation_flags": 38,
+    "disable_reasons": [],
+    "first_install_time": "13443187881178372",
+    "from_webstore": false,
+    "granted_permissions": {
+     "api": [
+      "storage"
+     ],
+     "explicit_host": [
+      "<all_urls>"
+     ],
+     "manifest_permissions": [],
+     "scriptable_host": [
+      "<all_urls>"
+     ]
+    },
+    "incognito_content_settings": [],
+    "incognito_preferences": {},
+    "is_new_extension_install": true,
+    "last_update_time": "13443187881178372",
+    "location": 8,
+    "newAllowFileAccess": true,
+    "path": "x_onclick",
+    "preferences": {},
+    "regular_only_preferences": {},
+    "runtime_granted_permissions": {
+     "api": [],
+     "explicit_host": [],
+     "manifest_permissions": [],
+     "scriptable_host": []
+    },
+    "was_installed_by_default": false,
+    "was_installed_by_oem": false,
+    "withholding_permissions": true
+   }
+  }
+ }
+}

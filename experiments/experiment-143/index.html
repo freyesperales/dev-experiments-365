@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- This policy is the proof that nothing leaves the page: connect-src 'none' blocks every network request from scripts. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Mirilla — which browser extensions can read your AI chats?</title>
+<meta name="description" content="Open your Chrome, Edge or Brave extension settings and see which extensions can read your AI chats, mail and bank, which ones appear in published reports, and what to do with each. Runs in your browser; nothing is uploaded. English and Spanish.">
+<style>
+  :root { --bg:#eef3f2; --card:#fcfefd; --ink:#14211f; --soft:#4f615e; --line:#cbd8d5; --accent:#0b5f5a; --stop:#b3261e; --stop-bg:#fdeceb; --check:#8a5300; --check-bg:#fdf1da; --on:#1f6b3a; --on-bg:#e6f4ea; --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0f1716; --card:#172220; --ink:#e6f0ee; --soft:#a0b3af; --line:#2f403d; --accent:#7fd3ca; --stop:#ff9a92; --stop-bg:#3a1715; --check:#f2c268; --check-bg:#38290d; --on:#8fd6a5; --on-bg:#15301f; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 880px; margin: 0 auto; padding: 28px 16px 56px; }
+  header { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; letter-spacing: -0.02em; color: var(--accent); }
+  h2 { font-size: 1.15rem; margin: 30px 0 10px; }
+  .hook { margin: 0 0 18px; color: var(--soft); max-width: 66ch; }
+  button { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  :is(button, textarea, input[type=text], summary, .scroll):focus-visible, .pick:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .lang { display:flex; gap:6px; flex:none; }
+  textarea { width: 100%; min-height: 130px; font: .86rem/1.45 var(--mono); color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px; resize: vertical; }
+  input[type=text] { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; width: 100%; margin-top: 4px; }
+  .way { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 16px; margin: 12px 0; }
+  .way h2 { margin: 0 0 4px; } .way p { margin: 4px 0; } .way small, .row small, details small, .private, .facts { color: var(--soft); font-size: .9rem; }
+  .way.over { border-color: var(--accent); }
+  .paths { margin: 8px 0; padding-left: 20px; } .path { font-family: var(--mono); font-size: .84rem; overflow-wrap: anywhere; }
+  .pick { position:relative; display:inline-block; border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 7px 12px; cursor: pointer; font-weight: 600; }
+  .pick.main { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .pick input { position:absolute; width:1px; height:1px; opacity:0; }
+  .loaded { font-weight: 600; } .loaded:empty { display: none; }
+  .own { display:block; font-weight: 600; margin-top: 14px; } .own small { display:block; font-weight: 400; color: var(--soft); }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin: 12px 0; }
+  .private { margin: 10px 0 0; } #error { color: var(--stop); font-weight: 600; }
+  details { margin: 14px 0; } summary { cursor: pointer; color: var(--accent); }
+  .verdict { margin-top: 22px; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); }
+  .verdict strong { font-size: 1.35rem; line-height: 1.3; display:block; } .verdict p { margin: 4px 0 0; }
+  .verdict.off { border-color: var(--stop); background: var(--stop-bg); } .verdict.off strong { color: var(--stop); }
+  .verdict.check { border-color: var(--check); background: var(--check-bg); } .verdict.check strong { color: var(--check); }
+  .verdict.on { border-color: var(--on); background: var(--on-bg); } .verdict.on strong { color: var(--on); }
+  .scroll { overflow-x: auto; margin: 14px 0; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+  th, td { text-align: left; padding: 9px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+  thead th { border-top: 0; color: var(--soft); font-size: .82rem; }
+  tbody th { font-weight: 600; overflow-wrap: anywhere; min-width: 11em; } td { white-space: nowrap; }
+  .yes { color: var(--stop); font-weight: 700; } .click { color: var(--check); } .no { color: var(--soft); }
+  .item { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 14px 16px; margin: 12px 0; }
+  .item p { margin: 8px 0 0; } .item .fix { border-left: 3px solid var(--accent); padding-left: 10px; }
+  .top { display:flex; gap: 4px 12px; align-items: center; } .name { font-weight: 650; overflow-wrap: anywhere; }
+  .chip { flex: none; font-size: .72rem; font-weight: 700; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; color: var(--soft); background: var(--bg); }
+  :is(.off, .limit) .chip { color: var(--stop); background: var(--stop-bg); } .check .chip { color: var(--check); background: var(--check-bg); } .on .chip { color: var(--on); background: var(--on-bg); }
+  .item .proof { font-family: var(--mono); font-size: .78rem; color: var(--soft); overflow-wrap: anywhere; }
+  ol { margin: 8px 0 0; padding-left: 22px; } li { margin: 5px 0; overflow-wrap: anywhere; }
+  .batch { display:flex; gap:10px; align-items:flex-start; margin: 8px 0; }
+  pre { flex:1; margin:0; white-space: pre-wrap; overflow-wrap: anywhere; font: .86rem/1.5 var(--mono); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; }
+  a { color: var(--accent); overflow-wrap: anywhere; }
+  footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--soft); font-size: .88rem; }
+  .hidden { display:none; }
+  @media (max-width: 640px) { header { flex-direction: column-reverse; } .batch { flex-direction: column; } .batch pre { width: 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>Mirilla</h1><p class="hook" id="hook"></p></div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="lang-en" aria-pressed="true">English</button>
+      <button type="button" id="lang-es" aria-pressed="false">Español</button>
+    </div>
+  </header>
+  <section class="way" id="drop">
+    <h2 id="one-title"></h2><p id="one-help"></p>
+    <ul class="paths">
+      <li>Windows, Edge: <span class="path">%LOCALAPPDATA%\Microsoft\Edge\User Data\Default\Secure Preferences</span></li>
+      <li>Windows, Chrome: <span class="path">%LOCALAPPDATA%\Google\Chrome\User Data\Default\Secure Preferences</span></li>
+      <li>Mac, Chrome: <span class="path">~/Library/Application Support/Google/Chrome/Default/Preferences</span></li>
+    </ul>
+    <p><small id="one-note"></small></p>
+    <div class="row">
+      <label class="pick main"><span id="file-label"></span><input type="file" id="file"></label>
+      <label class="pick"><span id="folder-label"></span><input type="file" id="folder" webkitdirectory></label>
+    </div>
+    <p><small id="folder-help"></small></p>
+    <p class="loaded" id="loaded" aria-live="polite"></p>
+  </section>
+  <details><summary id="paste-title"></summary><p><small id="paste-help"></small></p><textarea id="paste" spellcheck="false" aria-labelledby="paste-title"></textarea></details>
+  <label class="own"><span id="own-label"></span><small id="own-help"></small><input type="text" id="own" autocomplete="off" spellcheck="false" placeholder="mybank.example, myshop.example"></label>
+  <div class="row">
+    <small id="try"></small>
+    <button type="button" data-demo="office" id="d-office"></button>
+    <button type="button" data-demo="limited" id="d-limited"></button>
+    <button type="button" id="clear"></button>
+  </div>
+  <p class="private" id="private"></p>
+  <p id="error" role="alert"></p>
+  <section id="out" class="hidden"></section>
+  <footer>
+    <p id="limits"></p>
+    <p>Daily Security Lab · Experiment 143 of <a href="https://github.com/freyesperales/dev-experiments-365">dev-experiments-365</a> — built by an AI agent directed by Francisco Reyes (farp.dev) · <a href="https://github.com/freyesperales/dev-experiments-365/tree/main/experiments/experiment-143">code, tests and sources</a></p>
+  </footer>
+</main>
+<script src="reported.js"></script>
+<script src="mirilla.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

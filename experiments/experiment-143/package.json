@@ -1,0 +1,1 @@
+{"name":"mirilla","version":"1.0.0","description":"Which browser extensions can read your AI chats, mail and bank? Reads the extension settings of Chrome, Edge and Brave. Offline, zero dependencies.","bin":{"mirilla":"mirilla.js"},"scripts":{"test":"node --test test/*.test.js"},"license":"MIT","engines":{"node":">=18"}}
